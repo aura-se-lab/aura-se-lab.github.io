@@ -51,9 +51,12 @@ export interface Tool {
   status?: "beta" | "active" | "archived";
   version?: string;
   summary?: string;
+  contributor?: { name: string; url: string };
   features?: string[];
   specs?: { k: string; v: string; n?: string }[];
   access?: "request" | "public";
+  website?: string;
+  guide?: string;
   download?: string;
   repo?: string;
 }

@@ -3,6 +3,32 @@
 # Add a tool here and it appears on the site — no code changes needed.
 # ─────────────────────────────────────────────────────────────────────────────
 tools:
+  - id: traceharness
+    name: TraceHarness
+    kind: Research tool
+    tagline: Where do two runs of the same coding task diverge?
+    status: active
+    version: "0.6.0"
+    summary: >-
+      TraceHarness records the files a coding agent reads, the changes it makes
+      and the tests it runs. Compare attempts side by side, or change one part
+      of the agent's setup and measure how often it solves the same tasks.
+    contributor: { name: Md Zahidul Haque Alvi, url: /people/md-zahidul-haque-alvi/ }
+    features:
+      - Replay a run down to individual model calls, tool calls and edits.
+      - Test a prompt change while keeping the model, tasks and budget fixed.
+      - Compare pass rates, token use and cost across repeated runs.
+      - Explore the included datasets offline without an API key.
+    specs:
+      - { k: Runtime, v: Python 3.10+, n: local console }
+      - { k: Sample study, v: "3,240 runs", n: across 24 tasks }
+      - { k: Study design, v: 3 models, n: × 9 harnesses × 5 repeats per task }
+      - { k: Licence, v: MIT, n: open source }
+    access: public
+    website: https://traceharness.dev/
+    guide: https://traceharness.dev/guide/
+    repo: https://github.com/aura-lab-wm/traceharness
+
   - id: aurapulse-s
     name: AuraPulse-S
     kind: Desktop application

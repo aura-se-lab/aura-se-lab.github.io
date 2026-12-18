@@ -4,12 +4,11 @@ import { lab, tools, artifacts } from "@/lib/lab";
 import { publications } from "@/lib/pubs";
 
 const withCode = publications.filter((p) => p.code || p.data);
-const subject = encodeURIComponent("[AURA Lab] AuraPulse-S access");
 ---
 
 <Base
   title="Software"
-  description="Tools and replication packages from the AURA Lab at William & Mary — including AuraPulse-S, the lab's GPU and SLURM monitor."
+  description="Explore TraceHarness for studying coding agents, AuraPulse-S for monitoring the lab's GPU cluster, and replication packages from the AURA Lab at William & Mary."
   image="/og/site.png"
 >
   <div class="page">
@@ -20,7 +19,7 @@ const subject = encodeURIComponent("[AURA Lab] AuraPulse-S access");
             <p class="label">{tools.length} {tools.length === 1 ? "TOOL" : "TOOLS"} · REPLICATION PACKAGES</p>
             <h1 class="h2" style="margin-top:8px">Software</h1>
           </div>
-          <a class="tg" href={lab.social.github} target="_blank" rel="noopener">GITHUB · AURA-SE-LAB ↗</a>
+          <a class="tg" href={lab.social.github} target="_blank" rel="noopener">GITHUB · AURA-LAB-WM ↗</a>
         </div>
         <p class="lead">
           Tools we build for our own work, and the artefacts that go with our papers. Everything here is used inside the
@@ -29,7 +28,7 @@ const subject = encodeURIComponent("[AURA Lab] AuraPulse-S access");
       </header>
 
       {tools.map((t) => (
-        <article class="tool">
+        <article class="tool" id={t.id}>
           <div class="t-main">
             <div class="t-top">
               <span class:list={["dot", t.status]} aria-hidden="true"></span>
@@ -38,18 +37,26 @@ const subject = encodeURIComponent("[AURA Lab] AuraPulse-S access");
             </div>
             <h2 class="h2 t-name">{t.name}</h2>
             {t.tagline && <p class="t-tag">{t.tagline}</p>}
-            {t.summary && <p class="lead t-sum">{t.summary}</p>}
+            {t.summary && (
+              <p class="lead t-sum">
+                {t.summary}
+                {t.contributor && <> We built {t.name} with help from <a class="ulink" href={t.contributor.url}>{t.contributor.name}</a>.</>}
+              </p>
+            )}
             {t.features && (
               <ul class="t-feat">
                 {t.features.map((f) => <li>{f}</li>)}
               </ul>
             )}
             <div class="btn-row t-btns">
-              {t.download ? (
+              {t.website && <a class="btn" href={t.website}>Visit {t.name} ↗</a>}
+              {t.download && (
                 <a class="btn" href={t.download}>Download {t.name}</a>
-              ) : (
-                <a class="btn" href={`mailto:${lab.contact.email}?subject=${subject}`}>Request access</a>
               )}
+              {!t.download && t.access === "request" && (
+                <a class="btn" href={`mailto:${lab.contact.email}?subject=${encodeURIComponent(`[AURA Lab] ${t.name} access`)}`}>Request access</a>
+              )}
+              {t.guide && <a class="btn-o" href={t.guide}>Guide ↗</a>}
               {t.repo && <a class="btn-o" href={t.repo} target="_blank" rel="noopener">Source ↗</a>}
             </div>
             {!t.download && t.access === "request" && (
@@ -124,7 +131,9 @@ const subject = encodeURIComponent("[AURA Lab] AuraPulse-S access");
   .tool {
     display: grid; gap: clamp(22px, 3vw, 46px); align-items: start;
     padding: clamp(24px, 3vw, 38px); border: 1px solid var(--rule); background: var(--bg-soft);
+    scroll-margin-top: calc(var(--nav-h) + 16px);
   }
+  .tool + .tool { margin-top: 24px; }
   @media (min-width: 940px) { .tool { grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.75fr); } }
   .t-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex-shrink: 0; animation: beat 2.4s ease-out infinite; }
