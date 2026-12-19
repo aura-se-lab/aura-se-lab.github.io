@@ -1,17 +1,17 @@
 {
-  "updated": "2026-09-07T19:22+00:00",
-  "total": 29,
+  "updated": "2026-12-19T09:43+00:00",
+  "total": 30,
   "reviewed": 21,
   "by_year": {
-    "2024": 2,
+    "2024": 1,
     "2025": 10,
-    "2026": 16,
-    "2027": 1
+    "2026": 17,
+    "2027": 2
   },
   "by_type": {
     "journal": 10,
+    "preprint": 9,
     "conference": 10,
-    "preprint": 8,
     "workshop": 1
   },
   "citations": 151,

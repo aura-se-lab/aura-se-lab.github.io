@@ -59,6 +59,16 @@ export interface Metrics {
 export const publications = raw as unknown as Publication[];
 export const metrics = metricsRaw as Metrics;
 
+/** Use online dates for news, feeds and discovery. Retain issue dates for citations. */
+export function firstPublished(p: Publication): string {
+  const online = p.note?.match(/^Published online ([A-Za-z]+ \d{1,2}, \d{4})/);
+  if (online) {
+    const time = Date.parse(online[1] + " UTC");
+    if (Number.isFinite(time)) return new Date(time).toISOString().slice(0, 10);
+  }
+  return p.date ?? String(p.year);
+}
+
 export const REVIEWED: PubType[] = ["journal", "conference", "workshop"];
 
 /**

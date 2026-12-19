@@ -44,6 +44,7 @@
       "reliable-evaluation"
     ],
     "selected": false,
+    "note": "Published online July 23, 2026",
     "citations": {
       "count": 0,
       "by_source": {
@@ -64,7 +65,361 @@
       "url": "https://www.springer.com/journal/10664",
       "rank": "CORE A"
     },
-    "bibtex": "@article{vitale2027revisiting,\n  title     = {Revisiting code readability improvement with {LLMs:} A critical assessment of fine-tuned models},\n  author    = {Vitale, Antonio and Guglielmi, Emanuela and Piantadosi, Valentina and Mastropaolo, Antonio and Bavota, Gabriele and Oliveto, Rocco and Scalabrino, Simone},\n  journal   = {Empirical Software Engineering},\n  year      = {2027},\n  month     = feb,\n  volume    = {32},\n  number    = {1},\n  pages     = {9},\n  publisher = {Springer Science and Business Media LLC},\n  doi       = {10.1007/s10664-026-10933-0},\n  url       = {https://doi.org/10.1007/s10664-026-10933-0}\n}"
+    "bibtex": "@article{vitale2027revisiting,\n  title     = {Revisiting code readability improvement with {LLMs:} A critical assessment of fine-tuned models},\n  author    = {Vitale, Antonio and Guglielmi, Emanuela and Piantadosi, Valentina and Mastropaolo, Antonio and Bavota, Gabriele and Oliveto, Rocco and Scalabrino, Simone},\n  journal   = {Empirical Software Engineering},\n  year      = {2027},\n  month     = feb,\n  volume    = {32},\n  number    = {1},\n  pages     = {9},\n  publisher = {Springer Science and Business Media LLC},\n  doi       = {10.1007/s10664-026-10933-0},\n  url       = {https://doi.org/10.1007/s10664-026-10933-0},\n  note      = {Published online July 23, 2026}\n}"
+  },
+  {
+    "title": "A Systematic Literature Review of Parameter-Efficient Fine-Tuning for Large Code Models",
+    "authors": [
+      {
+        "name": "Saima Afrin",
+        "member": "saima-afrin"
+      },
+      {
+        "name": "Md Zahidul Haque",
+        "member": "md-zahidul-haque-alvi"
+      },
+      {
+        "name": "Antonio Mastropaolo",
+        "member": "antonio-mastropaolo"
+      }
+    ],
+    "year": 2027,
+    "month": 1,
+    "date": "2027-01-31",
+    "type": "journal",
+    "status": "published",
+    "venue_raw": "ACM Transactions on Software Engineering and Methodology",
+    "venue": "TOSEM",
+    "volume": "36",
+    "number": "1",
+    "pages": "1–47",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "doi": "10.1145/3796522",
+    "arxiv": "2504.21569",
+    "url": "https://doi.org/10.1145/3796522",
+    "pdf": "https://arxiv.org/pdf/2504.21569",
+    "abstract": "The rise of AI—and particularly Large Language Models (LLMs) for code—has reshaped Software Engineering (SE) by enabling the automation of tasks such as code generation, bug detection, and repair. However, these models require significant computational resources for training and fine-tuning, posing challenges for real-world adoption in resource-constrained environments. To address this, the research community has increasingly turned to Parameter-Efficient Fine-Tuning (PEFT)—a class of techniques that enables the adaptation of large models by updating only a small subset of parameters, rather than the entire model. In this Systematic Literature Review (SLR), we examine the growing application of PEFT techniques—across a wide range of software engineering tasks. We analyze how these methods are used to optimize various Deep Learning (DL) architectures, focusing on their impact on both performance and efficiency. Our study synthesizes findings from 28 peer-reviewed papers, identifying patterns in configuration strategies and adaptation tradeoffs. The outcome of this review is a comprehensive taxonomy that categorizes PEFT usage by task type, distinguishing between generative (e.g., Code Summarization) and non-generative (e.g., Code Clone Detection) scenarios. Our findings aim to inform future research and guide the practical deployment of PEFT in sustainable, AI-powered software development. Our artifacts are publicly available at https://github.com/alvi75/SLR-PEFT.",
+    "threads": [
+      "efficient-models"
+    ],
+    "selected": true,
+    "note": "Published online December 16, 2026",
+    "citations": {
+      "count": 14,
+      "by_source": {
+        "s2": 14
+      }
+    },
+    "sources": {
+      "local": "afrin2025systematic",
+      "crossref": "10.1145/3796522",
+      "dblp": "journals/corr/abs-2504-21569",
+      "s2": "a2cb3425c98f33d8dcb992c23b9e08773f20f2a7",
+      "tldr": "A comprehensive taxonomy is presented that categorizes PEFT usage by task type, distinguishing between generative and non-generative scenarios, and aims to inform future research and guide the practical deployment of PEFT in sustainable, AI-powered software development.",
+      "arxiv": "2504.21569"
+    },
+    "key": "afrin2025systematic",
+    "venue_info": {
+      "key": "TOSEM",
+      "name": "ACM Transactions on Software Engineering and Methodology",
+      "type": "journal",
+      "url": "https://dl.acm.org/journal/tosem",
+      "rank": "CORE A*"
+    },
+    "bibtex": "@article{afrin2025systematic,\n  title     = {A Systematic Literature Review of {Parameter-Efficient} {Fine-Tuning} for Large Code Models},\n  author    = {Afrin, Saima and Haque, Md Zahidul and Mastropaolo, Antonio},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2027},\n  month     = jan,\n  volume    = {36},\n  number    = {1},\n  pages     = {1--47},\n  publisher = {Association for Computing Machinery (ACM)},\n  doi       = {10.1145/3796522},\n  url       = {https://doi.org/10.1145/3796522},\n  note      = {Published online December 16, 2026}\n}"
+  },
+  {
+    "title": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
+    "authors": [
+      {
+        "name": "Md Zahidul Haque",
+        "member": "md-zahidul-haque-alvi"
+      },
+      {
+        "name": "Saima Afrin",
+        "member": "saima-afrin"
+      },
+      {
+        "name": "Antonio Mastropaolo",
+        "member": "antonio-mastropaolo"
+      }
+    ],
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-10",
+    "type": "preprint",
+    "status": "preprint",
+    "venue_raw": "arXiv",
+    "venue": "arXiv",
+    "arxiv": "2612.17115",
+    "url": "https://arxiv.org/abs/2612.17115",
+    "pdf": "https://arxiv.org/pdf/2612.17115",
+    "abstract": "A natural-language prompt can leave the behavior of a program open to interpretation. If a code model can ask the user one question to clarify that behavior, what should it ask? In the Clarification Challenge at the 2027 International Conference on Software Engineering (ICSE), our initial system, InfoGain, asked a simulated user to choose between plausible behaviors. Failed tests and clarification exchanges showed that answering the question could leave a mistaken assumption in the code. Drawing on two other entries, we tried read-back, describing the draft's behavior and inviting a correction. On HumanEval-style validation tasks, one version combined revised coding instructions with read-back when the prompt supplied a function signature (name and parameters). In two paired comparisons with GPT-4.1-mini, it outscored the initial system by 11.25 and 8.51 points in turn-discounted success (TDS), which discounts passing solutions for each question asked. The final system also used read-back without signatures and adapted calls to generated functions. It scored 78.07% TDS on validation and 75.43% on the organizers' hidden test, sixth among 17 ranked entries. It solved 44 of 121 validation tasks whose prompts omitted at least three requirements.",
+    "threads": [
+      "agents-lifecycle"
+    ],
+    "selected": false,
+    "note": "Accepted team report, ICSE 2027 Clarification Challenge",
+    "sources": {
+      "arxiv": "2612.17115",
+      "local": "haque2026does"
+    },
+    "key": "haque2026does",
+    "citations": {},
+    "venue_info": {
+      "key": "arXiv",
+      "name": "arXiv preprint",
+      "type": "preprint",
+      "url": "https://arxiv.org",
+      "rank": null
+    },
+    "bibtex": "@misc{haque2026does,\n  title         = {Does One Question Suffice? {Single-Turn} Clarification for Underspecified Code Generation},\n  author        = {Haque, Md Zahidul and Afrin, Saima and Mastropaolo, Antonio},\n  howpublished  = {arXiv preprint arXiv:2612.17115},\n  eprint        = {2612.17115},\n  archivePrefix = {arXiv},\n  year          = {2026},\n  month         = dec,\n  url           = {https://arxiv.org/abs/2612.17115},\n  note          = {Accepted team report, ICSE 2027 Clarification Challenge}\n}"
+  },
+  {
+    "title": "Parameter-Efficient Multi-Task Fine-Tuning in Code-Related Tasks",
+    "authors": [
+      {
+        "name": "Md Zahidul Haque",
+        "member": "md-zahidul-haque-alvi"
+      },
+      {
+        "name": "Saima Afrin",
+        "member": "saima-afrin"
+      },
+      {
+        "name": "Antonio Mastropaolo",
+        "member": "antonio-mastropaolo"
+      }
+    ],
+    "year": 2026,
+    "month": 11,
+    "date": "2026-11-02",
+    "type": "journal",
+    "status": "published",
+    "venue_raw": "ACM Transactions on Software Engineering and Methodology",
+    "venue": "TOSEM",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "doi": "10.1145/3860535",
+    "arxiv": "2601.15094",
+    "url": "https://doi.org/10.1145/3860535",
+    "pdf": "https://arxiv.org/pdf/2601.15094",
+    "abstract": "Large Language Models (LLMs) have proven highly effective in automating software engineering tasks, bridging natural language and code semantics to achieve notable results in code generation and summarization. However, their scale incurs substantial computational costs, making full fine-tuning impractical. Parameter-Efficient Fine-Tuning (PEFT) methods like QLoRA enable efficient specialization with lower resource demands. Recent studies show QLoRA-optimized Large Code Models (LCMs) perform strongly across diverse tasks, yet it remains unclear whether this effectiveness persists when a single model is QLoRA fine-tuned for multiple code-related tasks. The interaction between Multi-task fine-tuning and QLoRA optimization, and how transfer learning affects correctness and quality of generated artifacts, remains largely unexplored. We investigate Multi-task QLoRA fine-tuning — a representative parameter-efficient method from the LoRA family — across three representative tasks: code generation, translation, and summarization. We evaluate functional correctness through execution-based and similarity-based metrics, complemented by comprehensive code quality analysis–an aspect largely overlooked in prior work. Our findings show that Multi-task QLoRA effectively leverages transfer learning, achieving competitive or superior performance at the 1.5B, 3B, and 7B configurations relative to both Single-task QLoRA and Multi-task full fine-tuning. Larger models demonstrate more consistent balance between correctness and quality, whereas smaller models preserve functionality but exhibit a higher incidence of quality-related issues.",
+    "threads": [
+      "efficient-models"
+    ],
+    "selected": true,
+    "note": "Published online November 2, 2026",
+    "citations": {
+      "count": 0,
+      "by_source": {
+        "s2": 0
+      }
+    },
+    "sources": {
+      "dblp": "journals/corr/abs-2601-15094",
+      "s2": "c897c8ac9de1327316d74772ef5a9044c75bf1fa",
+      "tldr": "This work investigates Multi-task QLoRA fine-tuning across three representative tasks: code generation, translation, and summarization and shows that Multi-task QLoRA effectively leverages transfer learning, achieving competitive or superior performance at the 1.5B, 3B, and 7B configurations relative to both Single-task QLoRA and Multi-task full fine-tuning.",
+      "arxiv": "2601.15094",
+      "crossref": "10.1145/3860535",
+      "local": "haque2026parameter"
+    },
+    "key": "haque2026parameter",
+    "venue_info": {
+      "key": "TOSEM",
+      "name": "ACM Transactions on Software Engineering and Methodology",
+      "type": "journal",
+      "url": "https://dl.acm.org/journal/tosem",
+      "rank": "CORE A*"
+    },
+    "bibtex": "@article{haque2026parameter,\n  title     = {{Parameter-Efficient} {Multi-Task} {Fine-Tuning} in {Code-Related} Tasks},\n  author    = {Haque, Md Zahidul and Afrin, Saima and Mastropaolo, Antonio},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2026},\n  month     = nov,\n  publisher = {Association for Computing Machinery (ACM)},\n  doi       = {10.1145/3860535},\n  url       = {https://doi.org/10.1145/3860535},\n  note      = {Published online November 2, 2026}\n}"
+  },
+  {
+    "title": "Pattern over Pixels: Measuring Pattern Completion Bias in Multimodal Code Generation",
+    "authors": [
+      {
+        "name": "Khai-Nguyen Nguyen",
+        "member": "khai-nguyen-nguyen"
+      },
+      {
+        "name": "Oscar Chaparro"
+      },
+      {
+        "name": "Antonio Mastropaolo",
+        "member": "antonio-mastropaolo"
+      }
+    ],
+    "year": 2026,
+    "month": 10,
+    "date": "2026-10-07",
+    "type": "conference",
+    "status": "published",
+    "venue_raw": "Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering",
+    "venue": "ASE",
+    "pages": "1421–1433",
+    "publisher": "ACM",
+    "doi": "10.1145/3832783.3834443",
+    "arxiv": "2608.03691",
+    "url": "https://doi.org/10.1145/3832783.3834443",
+    "pdf": "https://arxiv.org/pdf/2608.03691",
+    "abstract": "Multimodal large language models (MLLMs) are increasingly used to translate webpage screenshots into front-end code, but repeated UI patterns may sway them toward visually incorrect yet pattern-consistent outputs. In this work, we test how repeated webpage patterns hurt MLLM accuracy on an objective screenshot-to-code fill-in-the-blank task. We introduce the first benchmark for visual pattern-completion bias, where one localized element in a repeated UI pattern is perturbed and the model must recover the masked width or font-size value from the screenshot and HTML context. Starting from 30 webpages curated from the Design2Code dataset, we build 1,440 evaluated screenshots spanning structural card and text-style patterns under standard and noise-overlaid conditions. We evaluate five frontier MLLMs and find that all are strongly biased toward the repeated baseline. Mean bias rate reaches 69.78% on card-width perturbations and 80.22% on text font-size perturbations, while mean accuracy is only 21.17% and 7.89%, respectively. Codex-5.3 performs best but still drops from 68.61% accuracy on cards to 13.89% on text, while Flash-3.0 reaches 96.11% bias on text. Noise, subtler perturbations, and boundary positions further increase bias rate. Reasoning analysis further shows that greater reasoning effort correlates with lower bias, yet qualitative evidence reveals that models can identify the anomalous element and still override it with the pattern-consistent answer. Our results identify a concrete failure mode in multimodal code generation and show that its severity is strongly associated with visual saliency",
+    "threads": [
+      "reliable-evaluation",
+      "neurosymbolic-interpretability"
+    ],
+    "selected": true,
+    "citations": {
+      "count": 1,
+      "by_source": {
+        "s2": 1
+      }
+    },
+    "sources": {
+      "dblp": "journals/corr/abs-2608-03691",
+      "s2": "f7bab48f7f6ad6556574887bb639e829bcbadfcf",
+      "tldr": "This work introduces the first benchmark for visual pattern-completion bias, where one localized element in a repeated UI pattern is perturbed and the model must recover the masked width or font-size value from the screenshot and HTML context, and identifies a concrete failure mode in multimodal code generation.",
+      "arxiv": "2608.03691",
+      "crossref": "10.1145/3832783.3834443",
+      "local": "nguyen2026pattern"
+    },
+    "key": "nguyen2026pattern",
+    "venue_info": {
+      "key": "ASE",
+      "name": "IEEE/ACM International Conference on Automated Software Engineering",
+      "type": "conference",
+      "url": "https://conf.researchr.org/home/ase",
+      "rank": "CORE A*"
+    },
+    "bibtex": "@inproceedings{nguyen2026pattern,\n  title     = {Pattern over Pixels: Measuring Pattern Completion Bias in Multimodal Code Generation},\n  author    = {Nguyen, Khai-Nguyen and Chaparro, Oscar and Mastropaolo, Antonio},\n  booktitle = {Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering},\n  year      = {2026},\n  month     = oct,\n  pages     = {1421--1433},\n  publisher = {ACM},\n  doi       = {10.1145/3832783.3834443},\n  url       = {https://doi.org/10.1145/3832783.3834443}\n}"
+  },
+  {
+    "title": "Large Language Models for Code Generation from Multilingual Prompts: A Curated Benchmark and a Study on Code Quality",
+    "authors": [
+      {
+        "name": "Saima Afrin",
+        "member": "saima-afrin"
+      },
+      {
+        "name": "Alessandro Midolo"
+      },
+      {
+        "name": "Camilo Escobar-Velásquez"
+      },
+      {
+        "name": "Mario Linares-Vásquez"
+      },
+      {
+        "name": "Weiyuan Ding"
+      },
+      {
+        "name": "Bowen Xu"
+      },
+      {
+        "name": "Massimiliano Di Penta"
+      },
+      {
+        "name": "Antonio Mastropaolo",
+        "member": "antonio-mastropaolo"
+      }
+    ],
+    "year": 2026,
+    "month": 10,
+    "date": "2026-10-06",
+    "type": "journal",
+    "status": "published",
+    "venue_raw": "ACM Transactions on Software Engineering and Methodology",
+    "venue": "TOSEM",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "doi": "10.1145/3845994",
+    "arxiv": "2607.14816",
+    "url": "https://doi.org/10.1145/3845994",
+    "pdf": "https://arxiv.org/pdf/2607.14816",
+    "abstract": "Large Language Models (LLMs) perform differently on identical tasks when prompted in different languages—a phenomenon known as language bias. Although well-documented for general text generation, the extent to which language bias affects code generation quality and programming conventions remains largely unexplored. To address this gap, we investigate how the natural language used to describe programming tasks influences the quality of source code generated by three prominent LLMs: GPT-4o mini, DeepSeek, and Claude. Our study includes 460 coding tasks spanning Python (230 tasks) and Java (230 tasks). We translate and manually curate the original English prompts into four diverse languages: Chinese, Hindi, Spanish, and Italian, ensuring linguistic accuracy while preserving technical meaning. We evaluate the resulting code across multiple dimensions: functional correctness through test passage rates, structural quality via established code metrics, potential issues identified by static analysis tools, and lexical characteristics, including the natural language used in identifiers and comments. Results indicate that (i) source code generated from the English queries is not necessarily better in terms of passed test and quality metrics, (ii) the quality for different languages varies depending on the programming language and LLM being used, and (iii) the generated code tends to contain mixes of comments and literals written in English and the prompt language.",
+    "threads": [
+      "reliable-evaluation"
+    ],
+    "selected": true,
+    "note": "Published online October 6, 2026",
+    "citations": {
+      "count": 0,
+      "by_source": {
+        "s2": 0
+      }
+    },
+    "sources": {
+      "dblp": "journals/corr/abs-2607-14816",
+      "s2": "2f7a75152c2e530cd415c97bbf3aa641e3ba97a1",
+      "tldr": "The results show that English prompts do not consistently produce the best functional correctness or code quality, the impact of prompt language depends on both the programming language and the LLM, and generated code frequently mixes English with the prompt language in comments and string literals.",
+      "arxiv": "2607.14816",
+      "crossref": "10.1145/3845994",
+      "local": "afrin2026large"
+    },
+    "key": "afrin2026large",
+    "venue_info": {
+      "key": "TOSEM",
+      "name": "ACM Transactions on Software Engineering and Methodology",
+      "type": "journal",
+      "url": "https://dl.acm.org/journal/tosem",
+      "rank": "CORE A*"
+    },
+    "bibtex": "@article{afrin2026large,\n  title     = {Large Language Models for Code Generation from Multilingual Prompts: A Curated Benchmark and a Study on Code Quality},\n  author    = {Afrin, Saima and Midolo, Alessandro and Escobar-Velásquez, Camilo and Linares-Vásquez, Mario and Ding, Weiyuan and Xu, Bowen and Di Penta, Massimiliano and Mastropaolo, Antonio},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2026},\n  month     = oct,\n  publisher = {Association for Computing Machinery (ACM)},\n  doi       = {10.1145/3845994},\n  url       = {https://doi.org/10.1145/3845994},\n  note      = {Published online October 6, 2026}\n}"
+  },
+  {
+    "title": "Quantize with Confidence? An Empirical Study of Quantization for Code Generation",
+    "authors": [
+      {
+        "name": "Saima Afrin",
+        "member": "saima-afrin"
+      },
+      {
+        "name": "Md. Zahidul Haque",
+        "member": "md-zahidul-haque-alvi"
+      },
+      {
+        "name": "Antonio Mastropaolo",
+        "member": "antonio-mastropaolo"
+      }
+    ],
+    "year": 2026,
+    "month": 9,
+    "date": "2026-09",
+    "type": "conference",
+    "status": "published",
+    "venue_raw": "2026 IEEE International Conference on Software Maintenance and Evolution (ICSME)",
+    "venue": "ICSME",
+    "pages": "465–477",
+    "publisher": "IEEE",
+    "doi": "10.1109/icsme67971.2026.00048",
+    "arxiv": "2607.14181",
+    "url": "https://doi.org/10.1109/icsme67971.2026.00048",
+    "pdf": "https://arxiv.org/pdf/2607.14181",
+    "abstract": "The growing adoption of local inference frameworks such as Ollama has made it increasingly common for developers to run large code models on laptops and other resource-constrained hardware. In these settings, post-training quantization is essential for reducing memory footprint and enabling practical deployment, yet its impact on generated code remains insufficiently understood. We empirically evaluate six state-of-the-art quantization methods (GPTQ, AWQ, QuIP#, AQLM, BitsAndBytes, and GGUF) on two representative large code model families, Qwen2.5-Coder and CodeLlama, using the multilingual McEval and CoderEval benchmarks for Python and Java. We assess functional correctness (pass@1) together with maintainability, reliability, security, and structural complexity. We also introduce a novel analysis of robustness under varying prompt complexity, characterized by Shannon entropy and token length. Our results show that quantization techniques differ meaningfully in their impact on correctness and code quality. AQLM consistently matches or exceeds the full-precision baseline, whereas QuIP# exhibits the largest correctness degradation, particularly on complex prompts. Security attributes remain stable across models, benchmarks, and programming languages, while robustness to prompt complexity varies across techniques. These findings provide practical guidance for selecting quantization strategies for deploying large code models on resource-constrained hardware and highlight the importance of evaluating quantized models beyond functional correctness.",
+    "threads": [
+      "reliable-evaluation"
+    ],
+    "selected": false,
+    "citations": {
+      "count": 0,
+      "by_source": {
+        "s2": 0
+      }
+    },
+    "sources": {
+      "dblp": "journals/corr/abs-2607-14181",
+      "s2": "3c3e30776ccc3e701173731248bdd3508f659c15",
+      "tldr": "Six state-of-the-art quantization methods are evaluated on two representative large code model families using the multilingual McEval and CoderEval benchmarks for Python and Java to provide practical guidance for selecting quantization strategies for deploying large code models on resource-constrained hardware.",
+      "arxiv": "2607.14181",
+      "crossref": "10.1109/icsme67971.2026.00048",
+      "local": "afrin2026quantize"
+    },
+    "key": "afrin2026quantize",
+    "venue_info": {
+      "key": "ICSME",
+      "name": "IEEE International Conference on Software Maintenance and Evolution",
+      "type": "conference",
+      "url": "https://conf.researchr.org/home/icsme",
+      "rank": "CORE A"
+    },
+    "bibtex": "@inproceedings{afrin2026quantize,\n  title     = {Quantize with Confidence? An Empirical Study of Quantization for Code Generation},\n  author    = {Afrin, Saima and Haque, Md. Zahidul and Mastropaolo, Antonio},\n  booktitle = {2026 IEEE International Conference on Software Maintenance and Evolution (ICSME)},\n  year      = {2026},\n  month     = sep,\n  pages     = {465--477},\n  publisher = {IEEE},\n  doi       = {10.1109/icsme67971.2026.00048},\n  url       = {https://doi.org/10.1109/icsme67971.2026.00048}\n}"
   },
   {
     "title": "Toward Explaining Large Language Models in Software Engineering Tasks",
@@ -101,12 +456,13 @@
     "doi": "10.1145/3837084",
     "arxiv": "2512.20328",
     "url": "https://doi.org/10.1145/3837084",
-    "pdf": "https://doi.org/10.48550/arxiv.2512.20328",
+    "pdf": "https://arxiv.org/pdf/2512.20328",
     "abstract": "Recent progress in Large Language Models (LLMs) has substantially advanced the automation of software engineering (SE) tasks, enabling complex activities such as code generation and code summarization. However, the black-box nature of LLMs remains a major barrier to their adoption in high-stakes and safety-critical domains, where explainability and transparency are vital for trust, accountability, and effective human supervision. Despite increasing interest in explainable AI for software engineering, existing methods lack domain-specific explanations aligned with how practitioners reason about SE artifacts. To address this gap, we introduce FeatureSHAP, the first fully automated, model-agnostic explainability framework tailored to software engineering tasks. Based on Shapley values, FeatureSHAP attributes model outputs to high-level input features through systematic input perturbation and task-specific similarity comparisons, while remaining compatible with both opensource and proprietary LLMs. We evaluate FeatureSHAP on two bi-modal SE tasks: code generation and code summarization. The results show that FeatureSHAP assigns less importance to irrelevant input features and produces explanations with higher fidelity than baseline methods, at a substantially lower computational cost than token-level alternatives. A practitioner survey involving 37 participants shows that FeatureSHAP helps practitioners better interpret model outputs and make more informed decisions. Collectively, FeatureSHAP represents a meaningful step toward practical explainable AI in software engineering. FeatureSHAP is available at https://github.com/deviserlab/FeatureSHAP.",
     "threads": [
       "neurosymbolic-interpretability"
     ],
     "selected": false,
+    "note": "Published online August 22, 2026",
     "citations": {
       "count": 0,
       "by_source": {
@@ -128,180 +484,7 @@
       "url": "https://dl.acm.org/journal/tosem",
       "rank": "CORE A*"
     },
-    "bibtex": "@article{vitale2026explaining,\n  title     = {Toward Explaining Large Language Models in Software Engineering Tasks},\n  author    = {Vitale, Antonio and Nguyen, Khai-Nguyen and Poshyvanyk, Denys and Oliveto, Rocco and Scalabrino, Simone and Mastropaolo, Antonio},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2026},\n  month     = aug,\n  publisher = {Association for Computing Machinery (ACM)},\n  doi       = {10.1145/3837084},\n  url       = {https://doi.org/10.1145/3837084}\n}"
-  },
-  {
-    "title": "Pattern over Pixels: Measuring Pattern Completion Bias in Multimodal Code Generation",
-    "authors": [
-      {
-        "name": "Khai-Nguyen Nguyen",
-        "member": "khai-nguyen-nguyen"
-      },
-      {
-        "name": "Oscar Chaparro"
-      },
-      {
-        "name": "Antonio Mastropaolo",
-        "member": "antonio-mastropaolo"
-      }
-    ],
-    "year": 2026,
-    "month": 8,
-    "date": "2026-08-04",
-    "type": "conference",
-    "status": "accepted",
-    "venue": "ASE",
-    "doi": "10.1145/3832783.3834443",
-    "arxiv": "2608.03691",
-    "url": "https://arxiv.org/abs/2608.03691",
-    "pdf": "https://arxiv.org/pdf/2608.03691",
-    "abstract": "Multimodal large language models (MLLMs) are increasingly used to translate webpage screenshots into front-end code, but repeated UI patterns may sway them toward visually incorrect yet pattern-consistent outputs. In this work, we test how repeated webpage patterns hurt MLLM accuracy on an objective screenshot-to-code fill-in-the-blank task. We introduce the first benchmark for visual pattern-completion bias, where one localized element in a repeated UI pattern is perturbed and the model must recover the masked width or font-size value from the screenshot and HTML context. Starting from 30 webpages curated from the Design2Code dataset, we build 1,440 evaluated screenshots spanning structural card and text-style patterns under standard and noise-overlaid conditions. We evaluate five frontier MLLMs and find that all are strongly biased toward the repeated baseline. Mean bias rate reaches 69.78% on card-width perturbations and 80.22% on text font-size perturbations, while mean accuracy is only 21.17% and 7.89%, respectively. Codex-5.3 performs best but still drops from 68.61% accuracy on cards to 13.89% on text, while Flash-3.0 reaches 96.11% bias on text. Noise, subtler perturbations, and boundary positions further increase bias rate. Reasoning analysis further shows that greater reasoning effort correlates with lower bias, yet qualitative evidence reveals that models can identify the anomalous element and still override it with the pattern-consistent answer. Our results identify a concrete failure mode in multimodal code generation and show that its severity is strongly associated with visual saliency",
-    "threads": [
-      "reliable-evaluation",
-      "neurosymbolic-interpretability"
-    ],
-    "selected": true,
-    "citations": {
-      "count": 1,
-      "by_source": {
-        "s2": 1
-      }
-    },
-    "sources": {
-      "dblp": "journals/corr/abs-2608-03691",
-      "s2": "f7bab48f7f6ad6556574887bb639e829bcbadfcf",
-      "tldr": "This work introduces the first benchmark for visual pattern-completion bias, where one localized element in a repeated UI pattern is perturbed and the model must recover the masked width or font-size value from the screenshot and HTML context, and identifies a concrete failure mode in multimodal code generation.",
-      "arxiv": "2608.03691"
-    },
-    "key": "nguyen2026pattern",
-    "venue_info": {
-      "key": "ASE",
-      "name": "IEEE/ACM International Conference on Automated Software Engineering",
-      "type": "conference",
-      "url": "https://conf.researchr.org/home/ase",
-      "rank": "CORE A*"
-    },
-    "bibtex": "@inproceedings{nguyen2026pattern,\n  title     = {Pattern over Pixels: Measuring Pattern Completion Bias in Multimodal Code Generation},\n  author    = {Nguyen, Khai-Nguyen and Chaparro, Oscar and Mastropaolo, Antonio},\n  booktitle = {IEEE/ACM International Conference on Automated Software Engineering},\n  year      = {2026},\n  month     = aug,\n  doi       = {10.1145/3832783.3834443},\n  url       = {https://doi.org/10.1145/3832783.3834443}\n}"
-  },
-  {
-    "title": "Large Language Models for Code Generation from Multilingual Prompts: A Curated Benchmark and a Study on Code Quality",
-    "authors": [
-      {
-        "name": "Saima Afrin",
-        "member": "saima-afrin"
-      },
-      {
-        "name": "Alessandro Midolo"
-      },
-      {
-        "name": "Camilo Escobar-Velásquez"
-      },
-      {
-        "name": "Mario Linares-Vásquez"
-      },
-      {
-        "name": "Weiyuan Ding"
-      },
-      {
-        "name": "Bowen Xu"
-      },
-      {
-        "name": "Massimiliano Di Penta"
-      },
-      {
-        "name": "Antonio Mastropaolo",
-        "member": "antonio-mastropaolo"
-      }
-    ],
-    "year": 2026,
-    "month": 7,
-    "date": "2026-07-16",
-    "type": "journal",
-    "status": "accepted",
-    "venue_raw": "CoRR",
-    "venue": "TOSEM",
-    "arxiv": "2607.14816",
-    "url": "https://arxiv.org/abs/2607.14816",
-    "pdf": "https://arxiv.org/pdf/2607.14816",
-    "abstract": "Large Language Models (LLMs) perform differently on identical programming tasks when prompted in different natural languages, a phenomenon known as language bias. While this behavior has been widely studied for general text generation, its impact on code generation quality and programming conventions remains largely unexplored. We investigate how the language used to describe programming tasks affects the source code generated by GPT-4o mini, DeepSeek, and Claude. Our study comprises 460 coding tasks spanning Python (230) and Java (230). We translate and manually curate the original English prompts into Chinese, Hindi, Spanish, and Italian while preserving their technical meaning. We evaluate the generated code using multiple dimensions, including functional correctness through test pass rates, structural quality using established code metrics, issues detected by static analysis tools, and lexical characteristics such as the language used in identifiers and comments. Our results show that (i) English prompts do not consistently produce the best functional correctness or code quality, (ii) the impact of prompt language depends on both the programming language and the LLM, and (iii) generated code frequently mixes English with the prompt language in comments and string literals. These findings provide the first curated multilingual benchmark for studying language bias in code generation and offer insights for developing more robust multilingual code generation systems.",
-    "threads": [
-      "reliable-evaluation"
-    ],
-    "selected": true,
-    "citations": {
-      "count": 0,
-      "by_source": {
-        "s2": 0
-      }
-    },
-    "sources": {
-      "dblp": "journals/corr/abs-2607-14816",
-      "s2": "2f7a75152c2e530cd415c97bbf3aa641e3ba97a1",
-      "tldr": "The results show that English prompts do not consistently produce the best functional correctness or code quality, the impact of prompt language depends on both the programming language and the LLM, and generated code frequently mixes English with the prompt language in comments and string literals.",
-      "arxiv": "2607.14816"
-    },
-    "key": "afrin2026large",
-    "venue_info": {
-      "key": "TOSEM",
-      "name": "ACM Transactions on Software Engineering and Methodology",
-      "type": "journal",
-      "url": "https://dl.acm.org/journal/tosem",
-      "rank": "CORE A*"
-    },
-    "bibtex": "@article{afrin2026large,\n  title   = {Large Language Models for Code Generation from Multilingual Prompts: A Curated Benchmark and a Study on Code Quality},\n  author  = {Afrin, Saima and Midolo, Alessandro and Escobar-Velásquez, Camilo and Linares-Vásquez, Mario and Ding, Weiyuan and Xu, Bowen and Di Penta, Massimiliano and Mastropaolo, Antonio},\n  journal = {ACM Transactions on Software Engineering and Methodology},\n  year    = {2026},\n  month   = jul,\n  url     = {https://arxiv.org/abs/2607.14816}\n}"
-  },
-  {
-    "title": "Quantize with Confidence? An Empirical Study of Quantization for Code Generation",
-    "authors": [
-      {
-        "name": "Saima Afrin",
-        "member": "saima-afrin"
-      },
-      {
-        "name": "Md Zahidul Haque",
-        "member": "md-zahidul-haque-alvi"
-      },
-      {
-        "name": "Antonio Mastropaolo",
-        "member": "antonio-mastropaolo"
-      }
-    ],
-    "year": 2026,
-    "month": 7,
-    "date": "2026-07-15",
-    "type": "conference",
-    "status": "accepted",
-    "venue_raw": "CoRR",
-    "venue": "ICSME",
-    "arxiv": "2607.14181",
-    "url": "https://arxiv.org/abs/2607.14181",
-    "pdf": "https://arxiv.org/pdf/2607.14181",
-    "abstract": "The growing adoption of local inference frameworks such as Ollama has made it increasingly common for developers to run large code models on laptops and other resource-constrained hardware. In these settings, post-training quantization is essential for reducing memory footprint and enabling practical deployment, yet its impact on generated code remains insufficiently understood. We empirically evaluate six state-of-the-art quantization methods (GPTQ, AWQ, QuIP#, AQLM, BitsAndBytes, and GGUF) on two representative large code model families, Qwen2.5-Coder and CodeLlama, using the multilingual McEval and CoderEval benchmarks for Python and Java. We assess functional correctness (pass@1) together with maintainability, reliability, security, and structural complexity. We also introduce a novel analysis of robustness under varying prompt complexity, characterized by Shannon entropy and token length. Our results show that quantization techniques differ meaningfully in their impact on correctness and code quality. AQLM consistently matches or exceeds the full-precision baseline, whereas QuIP# exhibits the largest correctness degradation, particularly on complex prompts. Security attributes remain stable across models, benchmarks, and programming languages, while robustness to prompt complexity varies across techniques. These findings provide practical guidance for selecting quantization strategies for deploying large code models on resource-constrained hardware and highlight the importance of evaluating quantized models beyond functional correctness.",
-    "threads": [
-      "reliable-evaluation"
-    ],
-    "selected": false,
-    "citations": {
-      "count": 0,
-      "by_source": {
-        "s2": 0
-      }
-    },
-    "sources": {
-      "dblp": "journals/corr/abs-2607-14181",
-      "s2": "3c3e30776ccc3e701173731248bdd3508f659c15",
-      "tldr": "Six state-of-the-art quantization methods are evaluated on two representative large code model families using the multilingual McEval and CoderEval benchmarks for Python and Java to provide practical guidance for selecting quantization strategies for deploying large code models on resource-constrained hardware.",
-      "arxiv": "2607.14181"
-    },
-    "key": "afrin2026quantize",
-    "venue_info": {
-      "key": "ICSME",
-      "name": "IEEE International Conference on Software Maintenance and Evolution",
-      "type": "conference",
-      "url": "https://conf.researchr.org/home/icsme",
-      "rank": "CORE A"
-    },
-    "bibtex": "@inproceedings{afrin2026quantize,\n  title     = {Quantize with Confidence? An Empirical Study of Quantization for Code Generation},\n  author    = {Afrin, Saima and Haque, Md Zahidul and Mastropaolo, Antonio},\n  booktitle = {CoRR},\n  year      = {2026},\n  month     = jul,\n  url       = {https://arxiv.org/abs/2607.14181}\n}"
+    "bibtex": "@article{vitale2026explaining,\n  title     = {Toward Explaining Large Language Models in Software Engineering Tasks},\n  author    = {Vitale, Antonio and Nguyen, Khai-Nguyen and Poshyvanyk, Denys and Oliveto, Rocco and Scalabrino, Simone and Mastropaolo, Antonio},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2026},\n  month     = aug,\n  publisher = {Association for Computing Machinery (ACM)},\n  doi       = {10.1145/3837084},\n  url       = {https://doi.org/10.1145/3837084},\n  note      = {Published online August 22, 2026}\n}"
   },
   {
     "title": "Prior Bias in Vision Language Models on UML Diagram Interpretation",
@@ -516,7 +699,7 @@
     "venue": "TOSEM",
     "volume": "35",
     "number": "5",
-    "pages": "1-33",
+    "pages": "1–33",
     "publisher": "Association for Computing Machinery (ACM)",
     "doi": "10.1145/3759915",
     "url": "https://doi.org/10.1145/3759915",
@@ -545,7 +728,7 @@
       "url": "https://dl.acm.org/journal/tosem",
       "rank": "CORE A*"
     },
-    "bibtex": "@article{shu2026empirical,\n  title     = {An Empirical Study on Language Models for Generating Log Statements in Test Code},\n  author    = {Shu, Honglin and Wang, Dong and Mastropaolo, Antonio and Bavota, Gabriele and Kamei, Yasutaka},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2026},\n  month     = may,\n  volume    = {35},\n  number    = {5},\n  pages     = {1-33},\n  publisher = {Association for Computing Machinery (ACM)},\n  doi       = {10.1145/3759915},\n  url       = {https://doi.org/10.1145/3759915}\n}"
+    "bibtex": "@article{shu2026empirical,\n  title     = {An Empirical Study on Language Models for Generating Log Statements in Test Code},\n  author    = {Shu, Honglin and Wang, Dong and Mastropaolo, Antonio and Bavota, Gabriele and Kamei, Yasutaka},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2026},\n  month     = may,\n  volume    = {35},\n  number    = {5},\n  pages     = {1--33},\n  publisher = {Association for Computing Machinery (ACM)},\n  doi       = {10.1145/3759915},\n  url       = {https://doi.org/10.1145/3759915}\n}"
   },
   {
     "title": "Rethinking Software Empirical Studies with Structural Causal Models",
@@ -695,12 +878,12 @@
     "status": "published",
     "venue_raw": "Proceedings of the 2026 IEEE/ACM Third International Conference on AI Foundation Models and Software Engineering",
     "venue": "FORGE",
-    "pages": "243-248",
+    "pages": "243–248",
     "publisher": "ACM",
     "doi": "10.1145/3793655.3793716",
     "arxiv": "2601.21070",
     "url": "https://doi.org/10.1145/3793655.3793716",
-    "pdf": "https://doi.org/10.1145/3793655.3793716",
+    "pdf": "https://arxiv.org/pdf/2601.21070",
     "abstract": "Large language models for code are advancing fast, yet our ability to evaluate them lags behind. Current benchmarks focus on narrow tasks and single metrics, which hide critical gaps in robustness, interpretability, fairness, efficiency, and real-world usability. They also suffer from inconsistent data engineering practices, limited software engineering context, and widespread contamination issues. To understand these problems and chart a path forward, we combined an in-depth survey of existing benchmarks with insights gathered from a dedicated community workshop. We identified three core barriers to reliable evaluation: the absence of software-engineering-rich datasets, overreliance on ML-centric metrics, and the lack of standardized, reproducible data pipelines. Building on these findings, we introduce BEHELM, a holistic benchmarking infrastructure that unifies software-scenario specification with multi-metric evaluation. BEHELM provides a structured way to assess models across tasks, languages, input and output granularities, and key quality dimensions. Our goal is to reduce the overhead currently required to construct benchmarks while enabling a fair, realistic, and future-proof assessment of LLMs in software engineering.",
     "threads": [
       "reliable-evaluation"
@@ -727,7 +910,7 @@
       "url": "https://conf.researchr.org/home/forge",
       "rank": null
     },
-    "bibtex": "@inproceedings{rodriguezcardenas2026comprehensive,\n  title     = {Towards Comprehensive Benchmarking Infrastructure for {LLMs} In Software Engineering},\n  author    = {Rodriguez-Cardenas, Daniel and Li, Xiaochang and Macedo, Marcos and Mastropaolo, Antonio and Khati, Dipin and Tian, Yuan and Shao, Huajie and Poshyvanyk, Denys},\n  booktitle = {Proceedings of the 2026 IEEE/ACM Third International Conference on AI Foundation Models and Software Engineering},\n  year      = {2026},\n  month     = apr,\n  pages     = {243-248},\n  publisher = {ACM},\n  doi       = {10.1145/3793655.3793716},\n  url       = {https://doi.org/10.1145/3793655.3793716}\n}"
+    "bibtex": "@inproceedings{rodriguezcardenas2026comprehensive,\n  title     = {Towards Comprehensive Benchmarking Infrastructure for {LLMs} In Software Engineering},\n  author    = {Rodriguez-Cardenas, Daniel and Li, Xiaochang and Macedo, Marcos and Mastropaolo, Antonio and Khati, Dipin and Tian, Yuan and Shao, Huajie and Poshyvanyk, Denys},\n  booktitle = {Proceedings of the 2026 IEEE/ACM Third International Conference on AI Foundation Models and Software Engineering},\n  year      = {2026},\n  month     = apr,\n  pages     = {243--248},\n  publisher = {ACM},\n  doi       = {10.1145/3793655.3793716},\n  url       = {https://doi.org/10.1145/3793655.3793716}\n}"
   },
   {
     "title": "Evaluating the Impact of Post-Training Quantization on Large Language Models for Code Generation",
@@ -757,12 +940,12 @@
     "status": "published",
     "venue_raw": "Proceedings of the 2026 34th IEEE/ACM International Conference on Program Comprehension",
     "venue": "ICPC",
-    "pages": "195-206",
+    "pages": "195–206",
     "publisher": "ACM",
     "doi": "10.1145/3794763.3794810",
     "arxiv": "2503.07103",
     "url": "https://doi.org/10.1145/3794763.3794810",
-    "pdf": "https://doi.org/10.1145/3794763.3794810",
+    "pdf": "https://arxiv.org/pdf/2503.07103",
     "abstract": "Large Language Models (LLMs) have shown an impressive capability in code generation. The LLM effectiveness generally increases with its size: The higher the number of LLM’s trainable parameters the better its ability to implement code. However, when it comes to deploying LLM-based code generators, larger LLMs pose significant challenges related to their memory (and, consequently, carbon) footprint. A previous work by Wei et al. proposed to leverage quantization techniques to reduce the memory footprint of LLM-based code generators without substantially degrading their effectiveness. In short, they studied LLMs featuring up to 16B parameters, quantizing their precision from floating point 32 bits down to int 8 bits and showing their limited impact on code generation performance. Given the fast pace at which LLM capabilities and quantization techniques are evolving, in this work we present a differentiated replication of the work by Wei et al. in which we consider (i) on the one side, more recent and larger code-related LLMs, of up to 34B parameters; (ii) the latest advancements in model quantization techniques, which allow pushing the compression to the extreme quantization level of 2 bits per model parameter and; (iii) different types of calibration datasets to guide the quantization process, including code-specific ones. Our empirical evaluation reveals that the new frontier for LLM quantization is 4-bit precision, resulting in an average memory footprint reduction of 70% compared to the original model without observing any significant decrease in performance. Additionally, when the quantization becomes even more extreme (3 and 2 bits), a code-specific calibration dataset helps to limit the loss of performance.",
     "threads": [
       "efficient-models"
@@ -789,10 +972,10 @@
       "url": "https://conf.researchr.org/home/icpc",
       "rank": "CORE A"
     },
-    "bibtex": "@inproceedings{giagnorio2026evaluating,\n  title     = {Evaluating the Impact of {Post-Training} Quantization on Large Language Models for Code Generation},\n  author    = {Giagnorio, Alessandro and Mastropaolo, Antonio and Afrin, Saima and Di Penta, Massimiliano and Bavota, Gabriele},\n  booktitle = {Proceedings of the 2026 34th IEEE/ACM International Conference on Program Comprehension},\n  year      = {2026},\n  month     = apr,\n  pages     = {195-206},\n  publisher = {ACM},\n  doi       = {10.1145/3794763.3794810},\n  url       = {https://doi.org/10.1145/3794763.3794810}\n}"
+    "bibtex": "@inproceedings{giagnorio2026evaluating,\n  title     = {Evaluating the Impact of {Post-Training} Quantization on Large Language Models for Code Generation},\n  author    = {Giagnorio, Alessandro and Mastropaolo, Antonio and Afrin, Saima and Di Penta, Massimiliano and Bavota, Gabriele},\n  booktitle = {Proceedings of the 2026 34th IEEE/ACM International Conference on Program Comprehension},\n  year      = {2026},\n  month     = apr,\n  pages     = {195--206},\n  publisher = {ACM},\n  doi       = {10.1145/3794763.3794810},\n  url       = {https://doi.org/10.1145/3794763.3794810}\n}"
   },
   {
-    "title": "Fine-grained Multi-Document Extraction and Generation of Code Change Rationale",
+    "title": "Recovering Fine-Grained Code Change Rationale from Multiple Software Artifacts",
     "authors": [
       {
         "name": "Mehedi Sun"
@@ -847,7 +1030,7 @@
       "url": "https://arxiv.org",
       "rank": null
     },
-    "bibtex": "@misc{sun2026fine,\n  title         = {Fine-grained {Multi-Document} Extraction and Generation of Code Change Rationale},\n  author        = {Sun, Mehedi and Saha, Antu and De Silva, Nadeeshan and Mastropaolo, Antonio and Chaparro, Oscar},\n  howpublished  = {arXiv preprint arXiv:2604.10345},\n  eprint        = {2604.10345},\n  archivePrefix = {arXiv},\n  year          = {2026},\n  month         = apr,\n  url           = {https://arxiv.org/abs/2604.10345}\n}"
+    "bibtex": "@misc{sun2026fine,\n  title         = {Recovering {Fine-Grained} Code Change Rationale from Multiple Software Artifacts},\n  author        = {Sun, Mehedi and Saha, Antu and De Silva, Nadeeshan and Mastropaolo, Antonio and Chaparro, Oscar},\n  howpublished  = {arXiv preprint arXiv:2604.10345},\n  eprint        = {2604.10345},\n  archivePrefix = {arXiv},\n  year          = {2026},\n  month         = apr,\n  url           = {https://arxiv.org/abs/2604.10345}\n}"
   },
   {
     "title": "An Empirical Study on the Effects of System Prompts in Instruction-Tuned Models for Code Generation",
@@ -962,59 +1145,6 @@
     "bibtex": "@misc{afrin2026not,\n  title         = {Not All Tokens Matter: {Data-Centric} Optimization for Efficient Code Summarization},\n  author        = {Afrin, Saima and Cheng, Zaiyu and Sharma, Tushar and Serebrenik, Alexander and Di Penta, Massimiliano and Mastropaolo, Antonio},\n  howpublished  = {arXiv preprint arXiv:2601.20147},\n  eprint        = {2601.20147},\n  archivePrefix = {arXiv},\n  year          = {2026},\n  month         = jan,\n  url           = {https://arxiv.org/abs/2601.20147}\n}"
   },
   {
-    "title": "Parameter-Efficient Multi-Task Fine-Tuning in Code-Related Tasks",
-    "authors": [
-      {
-        "name": "Md Zahidul Haque",
-        "member": "md-zahidul-haque-alvi"
-      },
-      {
-        "name": "Saima Afrin",
-        "member": "saima-afrin"
-      },
-      {
-        "name": "Antonio Mastropaolo",
-        "member": "antonio-mastropaolo"
-      }
-    ],
-    "year": 2026,
-    "month": 1,
-    "date": "2026-01-21",
-    "type": "journal",
-    "status": "accepted",
-    "venue_raw": "CoRR",
-    "venue": "TOSEM",
-    "arxiv": "2601.15094",
-    "url": "https://arxiv.org/abs/2601.15094",
-    "pdf": "https://arxiv.org/pdf/2601.15094",
-    "abstract": "Large Language Models (LLMs) have proven highly effective in automating software engineering tasks, bridging natural language and code semantics to achieve notable results in code generation and summarization. However, their scale incurs substantial computational costs, making full fine-tuning impractical. Parameter-Efficient Fine-Tuning (PEFT) methods like QLoRA enable efficient specialization with lower resource demands. Recent studies show QLoRA-optimized Large Code Models (LCMs) perform strongly across diverse tasks, yet it remains unclear whether this effectiveness persists when a single model is QLoRA fine-tuned for multiple code-related tasks. The interaction between Multi-task fine-tuning and QLoRA optimization, and how transfer learning affects correctness and quality of generated artifacts, remains largely unexplored. We investigate Multi-task QLoRA fine-tuning across three representative tasks: code generation, translation, and summarization. We evaluate functional correctness through execution-based and similarity-based metrics, complemented by comprehensive code quality analysis--an aspect largely overlooked in prior work. Our findings show that Multi-task QLoRA effectively leverages transfer learning, achieving competitive or superior performance at the 1.5B, 3B, and 7B configurations relative to both Single-task QLoRA and Multi-task full fine-tuning. Larger models demonstrate more consistent balance between correctness and quality, whereas smaller models preserve functionality but exhibit a higher incidence of quality-related issues.",
-    "threads": [
-      "efficient-models"
-    ],
-    "selected": true,
-    "citations": {
-      "count": 0,
-      "by_source": {
-        "s2": 0
-      }
-    },
-    "sources": {
-      "dblp": "journals/corr/abs-2601-15094",
-      "s2": "c897c8ac9de1327316d74772ef5a9044c75bf1fa",
-      "tldr": "This work investigates Multi-task QLoRA fine-tuning across three representative tasks: code generation, translation, and summarization and shows that Multi-task QLoRA effectively leverages transfer learning, achieving competitive or superior performance at the 1.5B, 3B, and 7B configurations relative to both Single-task QLoRA and Multi-task full fine-tuning.",
-      "arxiv": "2601.15094"
-    },
-    "key": "haque2026parameter",
-    "venue_info": {
-      "key": "TOSEM",
-      "name": "ACM Transactions on Software Engineering and Methodology",
-      "type": "journal",
-      "url": "https://dl.acm.org/journal/tosem",
-      "rank": "CORE A*"
-    },
-    "bibtex": "@article{haque2026parameter,\n  title   = {{Parameter-Efficient} {Multi-Task} {Fine-Tuning} in {Code-Related} Tasks},\n  author  = {Haque, Md Zahidul and Afrin, Saima and Mastropaolo, Antonio},\n  journal = {ACM Transactions on Software Engineering and Methodology},\n  year    = {2026},\n  month   = jan,\n  url     = {https://arxiv.org/abs/2601.15094}\n}"
-  },
-  {
     "title": "Smart but Costly? Benchmarking LLMs on Functional Accuracy and Energy Efficiency",
     "authors": [
       {
@@ -1069,17 +1199,17 @@
     "bibtex": "@misc{mehditabar2025smart,\n  title         = {Smart but Costly? Benchmarking {LLMs} on Functional Accuracy and Energy Efficiency},\n  author        = {Mehditabar, Mohammad Javad and Rajput, Saurabhsingh and Mastropaolo, Antonio and Sharma, Tushar},\n  howpublished  = {arXiv preprint arXiv:2511.07698},\n  eprint        = {2511.07698},\n  archivePrefix = {arXiv},\n  year          = {2025},\n  month         = nov,\n  url           = {https://arxiv.org/abs/2511.07698}\n}"
   },
   {
-    "title": "Is Quantization a Deal-breaker? Empirical Insights from Large Code Models",
+    "title": "Is Quantization a Deal-Breaker? Empirical Insights From Large Code Models",
     "authors": [
       {
-        "name": "Afrin, Saima",
+        "name": "Saima Afrin",
         "member": "saima-afrin"
       },
       {
-        "name": "Xu, Bowen"
+        "name": "Bowen Xu"
       },
       {
-        "name": "Mastropaolo, Antonio",
+        "name": "Antonio Mastropaolo",
         "member": "antonio-mastropaolo"
       }
     ],
@@ -1088,13 +1218,13 @@
     "date": "2025-09-07",
     "type": "conference",
     "status": "published",
-    "venue_raw": "Proceedings of the 41st IEEE International Conference on Software Maintainance and Evolution (ICSME 2025)",
+    "venue_raw": "2025 IEEE International Conference on Software Maintenance and Evolution (ICSME)",
     "venue": "ICSME",
-    "pages": "1-13",
+    "pages": "1–13",
     "publisher": "IEEE",
     "doi": "10.1109/icsme64153.2025.00049",
     "arxiv": "2507.09665",
-    "url": "https://arxiv.org/abs/2507.09665",
+    "url": "https://doi.org/10.1109/icsme64153.2025.00049",
     "pdf": "https://arxiv.org/pdf/2507.09665",
     "abstract": "The growing scale of large language models (LLMs) not only demands extensive computational resources but also raises environmental concerns due to their increasing carbon footprint. Model quantization emerges as an effective approach that can reduce the resource demands of LLMs by decreasing parameter precision without substantially affecting performance (e.g., 16 bit to 4 bit). While recent studies have established quantization as a promising approach for optimizing large code models (LCMs), a specialized subset of LLMs tailored for automated software engineering, their findings offer only limited insights into its practical implications. Specifically, current investigations focus only on the functional correctness of the code generated by quantized models, neglecting how quantization impacts critical aspects of code quality such as reliability, maintainability, and security. To bridge this gap, our study investigates the effects of quantization on the qualitative aspects of automatically generated code. We apply Activation-aware Weight Quantization (AWQ) to two widely used code models, CodeLlama and DeepSeekCoder, to generate Java and Python code. Using state-of-the-art static analysis tools, we evaluate software quality metrics and static features including cyclomatic complexity, cognitive complexity, and lines of code. Our findings reveal that quantization is a robust technique that not only preserves functional correctness, but also retains key qualitative code attributes sought after by developers, such as maintainability and structural simplicity.",
     "keywords": [
@@ -1129,7 +1259,7 @@
       "url": "https://conf.researchr.org/home/icsme",
       "rank": "CORE A"
     },
-    "bibtex": "@inproceedings{afrin2025quantization,\n  title     = {Is Quantization a Deal-breaker? Empirical Insights from Large Code Models},\n  author    = {Afrin, Saima and Xu, Bowen and Mastropaolo, Antonio},\n  booktitle = {Proceedings of the 41st IEEE International Conference on Software Maintainance and Evolution (ICSME 2025)},\n  year      = {2025},\n  month     = sep,\n  pages     = {1-13},\n  publisher = {IEEE},\n  doi       = {10.1109/icsme64153.2025.00049},\n  url       = {https://doi.org/10.1109/icsme64153.2025.00049}\n}"
+    "bibtex": "@inproceedings{afrin2025quantization,\n  title     = {Is Quantization a {Deal-Breaker?} Empirical Insights From Large Code Models},\n  author    = {Afrin, Saima and Xu, Bowen and Mastropaolo, Antonio},\n  booktitle = {2025 IEEE International Conference on Software Maintenance and Evolution (ICSME)},\n  year      = {2025},\n  month     = sep,\n  pages     = {1--13},\n  publisher = {IEEE},\n  doi       = {10.1109/icsme64153.2025.00049},\n  url       = {https://doi.org/10.1109/icsme64153.2025.00049}\n}"
   },
   {
     "title": "On the Effectiveness of LLM-as-a-Judge for Code Generation and Summarization",
@@ -1163,7 +1293,7 @@
     "venue": "TSE",
     "volume": "51",
     "number": "8",
-    "pages": "2329-2345",
+    "pages": "2329–2345",
     "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
     "doi": "10.1109/tse.2025.3586082",
     "arxiv": "2507.16587",
@@ -1195,7 +1325,69 @@
       "url": "https://www.computer.org/csdl/journal/ts",
       "rank": "CORE A*"
     },
-    "bibtex": "@article{crupi2025effectiveness,\n  title     = {On the Effectiveness of {LLM-as-a-Judge} for Code Generation and Summarization},\n  author    = {Crupi, Giuseppe and Tufano, Rosalia and Velasco, Alejandro and Mastropaolo, Antonio and Poshyvanyk, Denys and Bavota, Gabriele},\n  journal   = {IEEE Transactions on Software Engineering},\n  year      = {2025},\n  month     = aug,\n  volume    = {51},\n  number    = {8},\n  pages     = {2329-2345},\n  publisher = {Institute of Electrical and Electronics Engineers (IEEE)},\n  doi       = {10.1109/tse.2025.3586082},\n  url       = {https://doi.org/10.1109/tse.2025.3586082}\n}"
+    "bibtex": "@article{crupi2025effectiveness,\n  title     = {On the Effectiveness of {LLM-as-a-Judge} for Code Generation and Summarization},\n  author    = {Crupi, Giuseppe and Tufano, Rosalia and Velasco, Alejandro and Mastropaolo, Antonio and Poshyvanyk, Denys and Bavota, Gabriele},\n  journal   = {IEEE Transactions on Software Engineering},\n  year      = {2025},\n  month     = aug,\n  volume    = {51},\n  number    = {8},\n  pages     = {2329--2345},\n  publisher = {Institute of Electrical and Electronics Engineers (IEEE)},\n  doi       = {10.1109/tse.2025.3586082},\n  url       = {https://doi.org/10.1109/tse.2025.3586082}\n}"
+  },
+  {
+    "title": "From Triumph to Uncertainty: The Journey of Software Engineering in the AI Era",
+    "authors": [
+      {
+        "name": "Antonio Mastropaolo",
+        "member": "antonio-mastropaolo"
+      },
+      {
+        "name": "Camilo Escobar-Velásquez"
+      },
+      {
+        "name": "Mario Linares-Vásquez"
+      }
+    ],
+    "year": 2025,
+    "month": 6,
+    "date": "2025-06-30",
+    "type": "journal",
+    "status": "published",
+    "venue_raw": "ACM Transactions on Software Engineering and Methodology",
+    "venue": "TOSEM",
+    "volume": "34",
+    "number": "5",
+    "pages": "1–34",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "doi": "10.1145/3709360",
+    "url": "https://doi.org/10.1145/3709360",
+    "abstract": "Over the last 10 years, the realm of AI has experienced an explosion of revolutionary breakthroughs, transforming what seemed like a far-off dream into a reality that is now deeply embedded in our everyday lives. AI’s widespread impact is revolutionizing virtually all aspects of human life, and software engineering (SE) is no exception. As we explore this changing landscape, we are faced with questions about what the future holds for SE and how AI will reshape the roles, duties, and methodologies within the field. The introduction of these groundbreaking technologies highlights the inevitable shift toward a new paradigm, suggesting a future where AI’s capabilities may redefine the boundaries of SE, potentially even more than human input. In this article, we aim at outlining the key elements that, based on our expertise, are vital for the smooth integration of AI into SE, all while preserving the intrinsic human creativity that has been the driving force behind the field. First, we provide a brief description of SE and AI evolution. Afterward, we delve into the intricate interplay between AI-driven automation and human innovation, exploring how these two components can work together to advance SE practices to new methods and standards.",
+    "keywords": [
+      "Software engineering",
+      "Artificial Intelligence",
+      "History",
+      "AI4SE",
+      "LLM4Code"
+    ],
+    "threads": [
+      "agents-lifecycle"
+    ],
+    "selected": true,
+    "citations": {
+      "count": 12,
+      "by_source": {
+        "s2": 12
+      }
+    },
+    "sources": {
+      "local": "mastropaolo2024triumph",
+      "crossref": "10.1145/3709360",
+      "dblp": "journals/tosem/MastropaoloEL25",
+      "s2": "76a7fa5d74e99b50dabd3f29c0c8d35b5f268193",
+      "tldr": "The key elements that, based on expertise, are vital for the smooth integration of AI into SE, all while preserving the intrinsic human creativity that has been the driving force behind the field are outlined."
+    },
+    "key": "mastropaolo2024triumph",
+    "venue_info": {
+      "key": "TOSEM",
+      "name": "ACM Transactions on Software Engineering and Methodology",
+      "type": "journal",
+      "url": "https://dl.acm.org/journal/tosem",
+      "rank": "CORE A*"
+    },
+    "bibtex": "@article{mastropaolo2024triumph,\n  title     = {From Triumph to Uncertainty: The Journey of Software Engineering in the {AI} Era},\n  author    = {Mastropaolo, Antonio and Escobar-Velásquez, Camilo and Linares-Vásquez, Mario},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2025},\n  month     = jun,\n  volume    = {34},\n  number    = {5},\n  pages     = {1--34},\n  publisher = {Association for Computing Machinery (ACM)},\n  doi       = {10.1145/3709360},\n  url       = {https://doi.org/10.1145/3709360}\n}"
   },
   {
     "title": "Smaller = Weaker? Benchmarking Robustness of Quantized LLMs in Code Generation",
@@ -1216,7 +1408,7 @@
     ],
     "year": 2025,
     "month": 6,
-    "date": "2025-06-27",
+    "date": "2025-06-28",
     "type": "preprint",
     "status": "preprint",
     "venue_raw": "CoRR",
@@ -1255,11 +1447,11 @@
     "title": "A Path Less Traveled: Reimagining Software Engineering Automation via a Neurosymbolic Paradigm",
     "authors": [
       {
-        "name": "Mastropaolo, Antonio",
+        "name": "Antonio Mastropaolo",
         "member": "antonio-mastropaolo"
       },
       {
-        "name": "Poshyvanyk, Denys"
+        "name": "Denys Poshyvanyk"
       }
     ],
     "year": 2025,
@@ -1273,8 +1465,8 @@
     "publisher": "ACM",
     "doi": "10.1145/3696630.3728720",
     "arxiv": "2505.02275",
-    "url": "https://antoniomastropaolo.com/assets/pdf/AI_SDLC_Position.pdf",
-    "pdf": "https://dl.acm.org/doi/pdf/10.1145/3696630.3728720",
+    "url": "https://doi.org/10.1145/3696630.3728720",
+    "pdf": "https://arxiv.org/pdf/2505.02275",
     "abstract": "The emergence of Large Code Models (LCMs) has transformed software engineering (SE) automation, driving significant advancements in tasks such as code generation, source code documentation, code review, and bug fixing. However, these advancements come with trade-offs: achieving high performance often entails exponential computational costs, reduced interpretability, and an increasing dependence on data-intensive models with hundreds of billions of parameters. In this paper, we propose Neurosymbolic Software Engineering, in short NSE, as a promising paradigm combining neural learning with symbolic (rule-based) reasoning, while strategically introducing a controlled source of chaos to simulate the complex dynamics of real-world software systems. This hybrid methodology aims to enhance efficiency, reliability, and transparency in AI-driven software engineering, while introducing controlled randomness to adapt to evolving requirements, unpredictable system behaviors, and non-deterministic execution environments. By redefining the core principles of AI-driven software engineering automation, NSE lays the groundwork for solutions that are more adaptable, transparent, and closely aligned with the evolving demands of modern software development practices.",
     "keywords": [
       "Software engineering",
@@ -1338,7 +1530,7 @@
     "status": "published",
     "venue_raw": "2025 IEEE/ACM 33rd International Conference on Program Comprehension (ICPC)",
     "venue": "ICPC",
-    "pages": "327-338",
+    "pages": "327–338",
     "publisher": "IEEE",
     "doi": "10.1109/icpc66645.2025.00041",
     "url": "https://doi.org/10.1109/icpc66645.2025.00041",
@@ -1366,27 +1558,27 @@
       "url": "https://conf.researchr.org/home/icpc",
       "rank": "CORE A"
     },
-    "bibtex": "@inproceedings{casillo2025generating,\n  title     = {Towards Generating the Rationale for Code Changes},\n  author    = {Casillo, Francesco and Mastropaolo, Antonio and Bavota, Gabriele and Deufemia, Vincenzo and Gravino, Carmine},\n  booktitle = {2025 IEEE/ACM 33rd International Conference on Program Comprehension (ICPC)},\n  year      = {2025},\n  month     = apr,\n  pages     = {327-338},\n  publisher = {IEEE},\n  doi       = {10.1109/icpc66645.2025.00041},\n  url       = {https://doi.org/10.1109/icpc66645.2025.00041}\n}"
+    "bibtex": "@inproceedings{casillo2025generating,\n  title     = {Towards Generating the Rationale for Code Changes},\n  author    = {Casillo, Francesco and Mastropaolo, Antonio and Bavota, Gabriele and Deufemia, Vincenzo and Gravino, Carmine},\n  booktitle = {2025 IEEE/ACM 33rd International Conference on Program Comprehension (ICPC)},\n  year      = {2025},\n  month     = apr,\n  pages     = {327--338},\n  publisher = {IEEE},\n  doi       = {10.1109/icpc66645.2025.00041},\n  url       = {https://doi.org/10.1109/icpc66645.2025.00041}\n}"
   },
   {
     "title": "Toward Neurosymbolic Program Comprehension",
     "authors": [
       {
-        "name": "Velasco, Alejandro"
+        "name": "Alejandro Velasco"
       },
       {
-        "name": "Garryyeva, Aya",
+        "name": "Aya Garryyeva",
         "member": "aya-garryyeva"
       },
       {
-        "name": "Palacio, David N"
+        "name": "David N. Palacio"
       },
       {
-        "name": "Mastropaolo, Antonio",
+        "name": "Antonio Mastropaolo",
         "member": "antonio-mastropaolo"
       },
       {
-        "name": "Poshyvanyk, Denys"
+        "name": "Denys Poshyvanyk"
       }
     ],
     "year": 2025,
@@ -1394,13 +1586,13 @@
     "date": "2025-04-27",
     "type": "conference",
     "status": "published",
-    "venue_raw": "Proceedings of the 33rd IEEE/ACM International Conference on Program Comprehension (ICPC-ERA 2025)",
+    "venue_raw": "2025 IEEE/ACM 33rd International Conference on Program Comprehension (ICPC)",
     "venue": "ICPC",
-    "pages": "377-381",
+    "pages": "377–381",
     "publisher": "IEEE",
     "doi": "10.1109/icpc66645.2025.00047",
     "arxiv": "2502.01806",
-    "url": "https://arxiv.org/abs/2502.01806",
+    "url": "https://doi.org/10.1109/icpc66645.2025.00047",
     "pdf": "https://arxiv.org/pdf/2502.01806",
     "abstract": "Recent advancements in Large Language Models (LLMs) have paved the way for Large Code Models (LCMs), enabling automation in complex software engineering tasks, such as code generation, software testing, and program comprehension, among others. Tools like GitHub Copilot and ChatGPT have shown substantial benefits in supporting developers across various practices. However, the ambition to scale these models to trillion-parameter sizes, exemplified by GPT-4, poses significant challenges that limit the usage of Artificial Intelligence (AI)-based systems powered by large Deep Learning (DL) models. These include rising computational demands for training and deployment and issues related to trustworthiness, bias, and interpretability. Such factors can make managing these models impractical for many organizations, while their \"black-box'' nature undermines key aspects, including transparency and accountability. In this paper, we question the prevailing assumption that increasing model parameters is always the optimal path forward, provided there is sufficient new data to learn additional patterns. In particular, we advocate for a Neurosymbolic research direction that combines the strengths of existing DL techniques (e.g., LLMs) with traditional symbolic methods–renowned for their reliability, speed, and determinism. To this end, we outline the core features and present preliminary results for our envisioned approach, aimed at establishing the first Neurosymbolic Program Comprehension (NsPC) framework to aid in identifying defective code components.",
     "keywords": [
@@ -1435,28 +1627,28 @@
       "url": "https://conf.researchr.org/home/icpc",
       "rank": "CORE A"
     },
-    "bibtex": "@inproceedings{velasco2025toward,\n  title     = {Toward Neurosymbolic Program Comprehension},\n  author    = {Velasco, Alejandro and Garryyeva, Aya and Palacio, David N and Mastropaolo, Antonio and Poshyvanyk, Denys},\n  booktitle = {Proceedings of the 33rd IEEE/ACM International Conference on Program Comprehension (ICPC-ERA 2025)},\n  year      = {2025},\n  month     = apr,\n  pages     = {377-381},\n  publisher = {IEEE},\n  doi       = {10.1109/icpc66645.2025.00047},\n  url       = {https://doi.org/10.1109/icpc66645.2025.00047}\n}"
+    "bibtex": "@inproceedings{velasco2025toward,\n  title     = {Toward Neurosymbolic Program Comprehension},\n  author    = {Velasco, Alejandro and Garryyeva, Aya and Palacio, David N. and Mastropaolo, Antonio and Poshyvanyk, Denys},\n  booktitle = {2025 IEEE/ACM 33rd International Conference on Program Comprehension (ICPC)},\n  year      = {2025},\n  month     = apr,\n  pages     = {377--381},\n  publisher = {IEEE},\n  doi       = {10.1109/icpc66645.2025.00047},\n  url       = {https://doi.org/10.1109/icpc66645.2025.00047}\n}"
   },
   {
     "title": "Resource-Efficient & Effective Code Summarization",
     "authors": [
       {
-        "name": "Afrin, Saima",
+        "name": "Saima Afrin",
         "member": "saima-afrin"
       },
       {
-        "name": "Call, Joseph",
+        "name": "Joseph Call",
         "member": "joseph-call"
       },
       {
-        "name": "Nguyen, Khai-Nguyen",
+        "name": "Khai-Nguyen Nguyen",
         "member": "khai-nguyen-nguyen"
       },
       {
-        "name": "Chaparro, Oscar"
+        "name": "Oscar Chaparro"
       },
       {
-        "name": "Mastropaolo, Antonio",
+        "name": "Antonio Mastropaolo",
         "member": "antonio-mastropaolo"
       }
     ],
@@ -1465,13 +1657,13 @@
     "date": "2025-04-27",
     "type": "conference",
     "status": "published",
-    "venue_raw": "Proceedings of the 2nd ACM international conference on AI Foundation Models and Software Engineering (FORGE 2025)",
+    "venue_raw": "2025 IEEE/ACM Second International Conference on AI Foundation Models and Software Engineering (Forge)",
     "venue": "FORGE",
-    "pages": "224-235",
+    "pages": "224–235",
     "publisher": "IEEE",
     "doi": "10.1109/forge66646.2025.00032",
     "arxiv": "2502.03617",
-    "url": "https://arxiv.org/abs/2502.03617",
+    "url": "https://doi.org/10.1109/forge66646.2025.00032",
     "pdf": "https://arxiv.org/pdf/2502.03617",
     "abstract": "Code Language Models (CLMs) have demonstrated high effectiveness in automating software engineering tasks such as bug fixing, code generation, and code documentation. This progress has been driven by the scaling of large models, ranging from millions to trillions of parameters (e.g., GPT-4). However, as models grow in scale, sustainability concerns emerge, as they are extremely resource-intensive, highlighting the need for efficient, environmentally conscious solutions. GreenAI techniques, such as QLoRA (Quantized Low-Rank Adaptation), offer a promising path for dealing with large models' sustainability as they enable resource-efficient model fine-tuning. Previous research has shown the effectiveness of QLoRA in code-related tasks, particularly those involving natural language inputs and code as the target output (NL-to-Code), such as code generation. However, no studies have explored its application to tasks that are fundamentally similar to NL-to-Code (natural language to code) but operate in the opposite direction, such as code summarization. This leaves a gap in understanding how well QLoRA can generalize to Code-to-NL tasks, which are equally important for supporting developers in understanding and maintaining code. To address this gap, we investigate the extent to which QLoRA's capabilities in NL-to-Code tasks can be leveraged and transferred to code summarization, one representative Code-to-NL task. Our study evaluates two state-of-the-art CLMs (CodeLlama and DeepSeek-Coder) across two programming languages: Python and Java. Our research tasked models with generating descriptions for Python and Java code methods. The results align with prior findings on QLoRA for source code generation, showing that QLoRA enables efficient fine-tuning of CLMs for code summarization.",
     "keywords": [
@@ -1508,26 +1700,26 @@
       "url": "https://conf.researchr.org/home/forge",
       "rank": null
     },
-    "bibtex": "@inproceedings{afrin2025resource,\n  title     = {{Resource-Efficient} \\& Effective Code Summarization},\n  author    = {Afrin, Saima and Call, Joseph and Nguyen, Khai-Nguyen and Chaparro, Oscar and Mastropaolo, Antonio},\n  booktitle = {Proceedings of the 2nd ACM international conference on AI Foundation Models and Software Engineering (FORGE 2025)},\n  year      = {2025},\n  month     = apr,\n  pages     = {224-235},\n  publisher = {IEEE},\n  doi       = {10.1109/forge66646.2025.00032},\n  url       = {https://doi.org/10.1109/forge66646.2025.00032}\n}"
+    "bibtex": "@inproceedings{afrin2025resource,\n  title     = {{Resource-Efficient} \\& Effective Code Summarization},\n  author    = {Afrin, Saima and Call, Joseph and Nguyen, Khai-Nguyen and Chaparro, Oscar and Mastropaolo, Antonio},\n  booktitle = {2025 IEEE/ACM Second International Conference on AI Foundation Models and Software Engineering (Forge)},\n  year      = {2025},\n  month     = apr,\n  pages     = {224--235},\n  publisher = {IEEE},\n  doi       = {10.1109/forge66646.2025.00032},\n  url       = {https://doi.org/10.1109/forge66646.2025.00032}\n}"
   },
   {
     "title": "Optimizing Datasets for Code Summarization: Is Code-Comment Coherence Enough?",
     "authors": [
       {
-        "name": "Vitale, Antonio"
+        "name": "Antonio Vitale"
       },
       {
-        "name": "Mastropaolo, Antonio",
+        "name": "Antonio Mastropaolo",
         "member": "antonio-mastropaolo"
       },
       {
-        "name": "Oliveto, Rocco"
+        "name": "Rocco Oliveto"
       },
       {
-        "name": "Di Penta, Massimiliano"
+        "name": "Massimiliano Di Penta"
       },
       {
-        "name": "Scalabrino, Simone"
+        "name": "Simone Scalabrino"
       }
     ],
     "year": 2025,
@@ -1535,13 +1727,13 @@
     "date": "2025-04-27",
     "type": "conference",
     "status": "published",
-    "venue_raw": "Proceedings of the 33rd IEEE/ACM International Conference on Program Comprehension (ICPC 2025)",
+    "venue_raw": "2025 IEEE/ACM 33rd International Conference on Program Comprehension (ICPC)",
     "venue": "ICPC",
-    "pages": "237-249",
+    "pages": "237–249",
     "publisher": "IEEE",
     "doi": "10.1109/icpc66645.2025.00033",
     "arxiv": "2502.07611",
-    "url": "https://arxiv.org/abs/2502.07611",
+    "url": "https://doi.org/10.1109/icpc66645.2025.00033",
     "pdf": "https://arxiv.org/pdf/2502.07611",
     "abstract": "Automated code summarization is a long-standing goal for code comprehension. This task automatically generates documentation using a given method. Deep Learning (DL)-based approaches have been proven beneficial for various software engineering (SE) tasks, including this one. Most state-of-the-art datasets for code summarization are automatically mined from GitHub and, thus, might contain erroneous or sub-optimal examples. Previous work showed that using a simple rule-based approach for removing noisy instances allows for a tangible reduction of the training set size while not reducing the effectiveness of the trained models. Motivated by this finding, we conjecture that it is possible to further reduce the dataset size by removing instances that contain different issues. In this paper, we explore the extent to which code-comment coherence, a specific quality attribute of code summaries, can be used to optimize code summarization datasets. Specifically, we hypothesize that removing incoherent code-comment pairs might positively impact the effectiveness of the models. To do this, we rely on SIDE, a recently introduced metric for code-summary coherence. We examine multiple selectivity levels of training instances from two state-of-the-art datasets (TL-CodeSum and Funcom) and evaluate the resulting models on three manually curated test sets. The results show that even halving the training set sizes does not significantly affect the model's ability to generate summaries. However, when comparing the most restrictive selection strategy with a simpler one that randomly selects the training instances, we observe that the resulting accuracy of the model also does not change. This result suggests that (i) current datasets contain many irrelevant examples, and (ii) different quality attributes should be explored for optimizing code summarization datasets.",
     "keywords": [
@@ -1578,64 +1770,7 @@
       "url": "https://conf.researchr.org/home/icpc",
       "rank": "CORE A"
     },
-    "bibtex": "@inproceedings{vitale2025optimizing,\n  title     = {Optimizing Datasets for Code Summarization: Is {Code-Comment} Coherence Enough?},\n  author    = {Vitale, Antonio and Mastropaolo, Antonio and Oliveto, Rocco and Di Penta, Massimiliano and Scalabrino, Simone},\n  booktitle = {Proceedings of the 33rd IEEE/ACM International Conference on Program Comprehension (ICPC 2025)},\n  year      = {2025},\n  month     = apr,\n  pages     = {237-249},\n  publisher = {IEEE},\n  doi       = {10.1109/icpc66645.2025.00033},\n  url       = {https://doi.org/10.1109/icpc66645.2025.00033}\n}"
-  },
-  {
-    "title": "A systematic literature review of parameter-efficient fine-tuning for large code models",
-    "authors": [
-      {
-        "name": "Afrin, Saima",
-        "member": "saima-afrin"
-      },
-      {
-        "name": "Haque, Md Zahidul",
-        "member": "md-zahidul-haque-alvi"
-      },
-      {
-        "name": "Mastropaolo, Antonio",
-        "member": "antonio-mastropaolo"
-      }
-    ],
-    "year": 2025,
-    "month": 2,
-    "date": "2026-02-10",
-    "type": "journal",
-    "status": "published",
-    "venue_raw": "ACM Trans. Softw. Eng. Methodol.",
-    "venue": "TOSEM",
-    "publisher": "Association for Computing Machinery",
-    "doi": "10.1145/3796522",
-    "arxiv": "2504.21569",
-    "url": "https://arxiv.org/abs/2504.21569",
-    "pdf": "https://arxiv.org/pdf/2504.21569",
-    "abstract": "\"The rise of Artificial Intelligence (AI)-and particularly Large Language Models (LLMs) for code-has reshaped Software Engineering (SE) by enabling the automation of tasks such as code generation, bug detection, and repair. However, these models require significant computational resources for training and fine-tuning, posing challenges for real-world adoption in resource-constrained environments. To address this, the research community has increasingly turned to Parameter-Efficient Fine-Tuning (PEFT)-a class of techniques that enables the adaptation of large models by updating only a small subset of parameters, rather than the entire model. In this Systematic Literature Review (SLR), we examine the growing application of PEFT techniques-across a wide range of software engineering tasks. We analyze how these methods are used to optimize various deep learning (DL) architectures, focusing on their impact on both performance and efficiency. Our study synthesizes findings from 28 peer-reviewed papers, identifying patterns in configuration strategies and adaptation trade-offs. The outcome of this review is a comprehensive taxonomy that categorizes PEFT usage by task type, distinguishing between generative (e.g., Code Summarization) and non-generative (e.g., Code Clone Detection) scenarios. Our findings aim to inform future research and guide the practical deployment of PEFT in sustainable, AI-powered software development. Our artifacts are publicly available at this https URL\"",
-    "threads": [
-      "efficient-models"
-    ],
-    "selected": true,
-    "citations": {
-      "count": 14,
-      "by_source": {
-        "s2": 14
-      }
-    },
-    "sources": {
-      "local": "afrin2025systematic",
-      "crossref": "10.1145/3796522",
-      "dblp": "journals/corr/abs-2504-21569",
-      "s2": "a2cb3425c98f33d8dcb992c23b9e08773f20f2a7",
-      "tldr": "A comprehensive taxonomy is presented that categorizes PEFT usage by task type, distinguishing between generative and non-generative scenarios, and aims to inform future research and guide the practical deployment of PEFT in sustainable, AI-powered software development.",
-      "arxiv": "2504.21569"
-    },
-    "key": "afrin2025systematic",
-    "venue_info": {
-      "key": "TOSEM",
-      "name": "ACM Transactions on Software Engineering and Methodology",
-      "type": "journal",
-      "url": "https://dl.acm.org/journal/tosem",
-      "rank": "CORE A*"
-    },
-    "bibtex": "@article{afrin2025systematic,\n  title     = {A systematic literature review of parameter-efficient fine-tuning for large code models},\n  author    = {Afrin, Saima and Haque, Md Zahidul and Mastropaolo, Antonio},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2025},\n  month     = feb,\n  publisher = {Association for Computing Machinery},\n  doi       = {10.1145/3796522},\n  url       = {https://doi.org/10.1145/3796522}\n}"
+    "bibtex": "@inproceedings{vitale2025optimizing,\n  title     = {Optimizing Datasets for Code Summarization: Is {Code-Comment} Coherence Enough?},\n  author    = {Vitale, Antonio and Mastropaolo, Antonio and Oliveto, Rocco and Di Penta, Massimiliano and Scalabrino, Simone},\n  booktitle = {2025 IEEE/ACM 33rd International Conference on Program Comprehension (ICPC)},\n  year      = {2025},\n  month     = apr,\n  pages     = {237--249},\n  publisher = {IEEE},\n  doi       = {10.1109/icpc66645.2025.00033},\n  url       = {https://doi.org/10.1109/icpc66645.2025.00033}\n}"
   },
   {
     "title": "A Taxonomy of Self-Admitted Technical Debt in Deep Learning Systems",
@@ -1664,12 +1799,12 @@
     "status": "published",
     "venue_raw": "2024 IEEE International Conference on Software Maintenance and Evolution (ICSME)",
     "venue": "ICSME",
-    "pages": "388-399",
+    "pages": "388–399",
     "publisher": "IEEE",
     "doi": "10.1109/icsme58944.2024.00043",
     "arxiv": "2409.11826",
     "url": "https://doi.org/10.1109/icsme58944.2024.00043",
-    "pdf": "http://arxiv.org/pdf/2409.11826",
+    "pdf": "https://arxiv.org/pdf/2409.11826",
     "abstract": "The development of Machine Learning (ML)- and, more recently, of Deep Learning (DL)-intensive systems requires suitable choices, e.g., in terms of technology, algorithms, and hyper-parameters. Such choices depend on developers' experience, as well as on proper experimentation. Due to limited time availability, developers may adopt suboptimal, sometimes temporary choices, leading to a technical debt (TD) specifically related to the ML code. This paper empirically analyzes the presence of Self-Admitted Technical Debt (SATD) in DL systems. After selecting 100 open-source Python projects using popular DL frameworks, we identified SATD from their source comments and created a stratified sample of 443 SATD to analyze manually. We derived a taxonomy of DL-specific SATD through open coding, featuring seven categories and 41 leaves. The identified SATD categories pertain to different aspects of DL models, some of which are technological (e.g., due to hardware or libraries) and some related to suboptimal choices in the DL process, model usage, or configuration. Our findings indicate that DL-specific SATD differs from DL bugs found in previous studies, as it typically pertains to suboptimal solutions rather than functional (e.g., blocking) problems. Last but not least, we found that state-of-the-art static analysis tools do not help developers avoid such problems, and therefore, specific support is needed to cope with DL-specific SATD.",
     "threads": [
       "agents-lifecycle"
@@ -1696,69 +1831,6 @@
       "url": "https://conf.researchr.org/home/icsme",
       "rank": "CORE A"
     },
-    "bibtex": "@inproceedings{pepe2024taxonomy,\n  title     = {A Taxonomy of {Self-Admitted} Technical Debt in Deep Learning Systems},\n  author    = {Pepe, Federica and Zampetti, Fiorella and Mastropaolo, Antonio and Bavota, Gabriele and Di Penta, Massimiliano},\n  booktitle = {2024 IEEE International Conference on Software Maintenance and Evolution (ICSME)},\n  year      = {2024},\n  month     = oct,\n  pages     = {388-399},\n  publisher = {IEEE},\n  doi       = {10.1109/icsme58944.2024.00043},\n  url       = {https://doi.org/10.1109/icsme58944.2024.00043}\n}"
-  },
-  {
-    "title": "From Triumph to Uncertainty: The Journey of Software Engineering in the AI Era",
-    "authors": [
-      {
-        "name": "Mastropaolo, Antonio",
-        "member": "antonio-mastropaolo"
-      },
-      {
-        "name": "Escobar-Velasquez, Camilo"
-      },
-      {
-        "name": "Linares-Vasquez, Mario"
-      }
-    ],
-    "year": 2024,
-    "month": 6,
-    "date": "2025-06-30",
-    "type": "journal",
-    "status": "published",
-    "venue_raw": "ACM Trans. Softw. Eng. Methodol.",
-    "venue": "TOSEM",
-    "volume": "34",
-    "number": "5",
-    "pages": "1-34",
-    "publisher": "Association for Computing Machinery",
-    "doi": "10.1145/3709360",
-    "url": "https://doi.org/10.1145/3709360",
-    "pdf": "https://doi.org/10.1145/3709360",
-    "abstract": "Over the last ten years, the realm of Artificial Intelligence (AI) has experienced an explosion of revolutionary breakthroughs, transforming what seemed like a far-off dream into a reality that is now deeply embedded in our everyday lives. AI’s widespread impact is revolutionizing virtually all aspects of human life, and software engineering (SE) is no exception. As we explore this changing landscape, we are faced with questions about what the future holds for SE and how AI will reshape the roles, duties, and methodologies within the field. The introduction of these groundbreaking technologies highlights the inevitable shift towards a new paradigm, suggesting a future where AI’s capabilities may redefine the boundaries of SE, potentially even more than human input.In this paper, we aim at outlining the key elements that, based on our expertise, are vital for the smooth integration of AI into SE, all while preserving the intrinsic human creativity that has been the driving force behind the field. First, we provide a brief description of SE and AI evolution. Afterward, we delve into the intricate interplay between AI-driven automation and human innovation, exploring how these two components can work together to advance SE practices to new methods and standards.",
-    "keywords": [
-      "Software engineering",
-      "Artificial Intelligence",
-      "History",
-      "AI4SE",
-      "LLM4Code"
-    ],
-    "threads": [
-      "agents-lifecycle"
-    ],
-    "selected": true,
-    "citations": {
-      "count": 12,
-      "by_source": {
-        "s2": 12
-      }
-    },
-    "sources": {
-      "local": "10.1145/3709360",
-      "crossref": "10.1145/3709360",
-      "dblp": "journals/tosem/MastropaoloEL25",
-      "s2": "76a7fa5d74e99b50dabd3f29c0c8d35b5f268193",
-      "tldr": "The key elements that, based on expertise, are vital for the smooth integration of AI into SE, all while preserving the intrinsic human creativity that has been the driving force behind the field are outlined."
-    },
-    "key": "mastropaolo2024triumph",
-    "venue_info": {
-      "key": "TOSEM",
-      "name": "ACM Transactions on Software Engineering and Methodology",
-      "type": "journal",
-      "url": "https://dl.acm.org/journal/tosem",
-      "rank": "CORE A*"
-    },
-    "bibtex": "@article{mastropaolo2024triumph,\n  title     = {From Triumph to Uncertainty: The Journey of Software Engineering in the {AI} Era},\n  author    = {Mastropaolo, Antonio and Escobar-Velasquez, Camilo and Linares-Vasquez, Mario},\n  journal   = {ACM Transactions on Software Engineering and Methodology},\n  year      = {2024},\n  month     = jun,\n  volume    = {34},\n  number    = {5},\n  pages     = {1-34},\n  publisher = {Association for Computing Machinery},\n  doi       = {10.1145/3709360},\n  url       = {https://doi.org/10.1145/3709360}\n}"
+    "bibtex": "@inproceedings{pepe2024taxonomy,\n  title     = {A Taxonomy of {Self-Admitted} Technical Debt in Deep Learning Systems},\n  author    = {Pepe, Federica and Zampetti, Fiorella and Mastropaolo, Antonio and Bavota, Gabriele and Di Penta, Massimiliano},\n  booktitle = {2024 IEEE International Conference on Software Maintenance and Evolution (ICSME)},\n  year      = {2024},\n  month     = oct,\n  pages     = {388--399},\n  publisher = {IEEE},\n  doi       = {10.1109/icsme58944.2024.00043},\n  url       = {https://doi.org/10.1109/icsme58944.2024.00043}\n}"
   }
 ]

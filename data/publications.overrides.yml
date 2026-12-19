@@ -43,39 +43,38 @@ entries:
     selected: true
     threads: [neurosymbolic-interpretability]
 
-  # Accepted at ASE 2026; the ACM DOI is the proceedings, so the sources still
-  # carry it as the arXiv preprint.
+  # The local bibliography links the published papers to their open manuscripts.
   nguyen2026pattern:
     venue: ASE
     type: conference
-    status: accepted
+    status: published
     selected: true
     threads: [reliable-evaluation, neurosymbolic-interpretability]
 
-  # The multilingual prompt benchmark — Saima's, with the Molise/Andes/NC State
-  # group. Accepted at TOSEM on 16 Aug 2026 (TOSEM-2025-0896.R2); the arXiv
-  # version is still the only artifact, so the cover is the preprint's.
   afrin2026large:
     venue: TOSEM
     type: journal
-    status: accepted
+    status: published
     selected: true
     threads: [reliable-evaluation]
 
-  # Multi-task QLoRA — Alvi's first as lead author. Accepted at TOSEM on
-  # 26 Aug 2026 (TOSEM-2026-0062.R2).
   haque2026parameter:
     venue: TOSEM
     type: journal
-    status: accepted
+    status: published
     selected: true
+    threads: [efficient-models]
 
-  # Accepted to the ICSME 2026 research track on 28 May 2026 (paper 3663).
   afrin2026quantize:
     venue: ICSME
     type: conference
-    status: accepted
+    status: published
 
+  # This team report has an arXiv record and no proceedings DOI.
+  haque2026does:
+    date: "2026-12-10"
+    venue: arXiv
+    threads: [agents-lifecycle]
 
   # Self-admitted technical debt in deep-learning systems.
   pepe2024taxonomy:            { threads: [agents-lifecycle] }
@@ -84,17 +83,26 @@ entries:
   # The keyword classifier over-assigned: a paper usually belongs to one
   # avenue. These are Antonio's calls, so they override the classifier.
 
-  vitale2027revisiting:             { threads: [reliable-evaluation] }
-  vitale2026explaining:             { threads: [neurosymbolic-interpretability] }
+  vitale2027revisiting:
+    note: "Published online July 23, 2026"
+    threads: [reliable-evaluation]
+  vitale2026explaining:
+    note: "Published online August 22, 2026"
+    threads: [neurosymbolic-interpretability]
   # The Hugging Face documentation study is about how models and datasets are
   # documented, licensed and maintained — not about making them cheaper to run.
   pepe2026datasets:                 { threads: [agents-lifecycle] }
   rodriguezcardenas2026rethinking:  { threads: [reliable-evaluation, neurosymbolic-interpretability] }
-  sun2026fine:                      { threads: [agents-lifecycle, neurosymbolic-interpretability] }
+  sun2026fine:
+    arxiv: "2604.10345"
+    title: Recovering Fine-Grained Code Change Rationale from Multiple Software Artifacts
+    threads: [agents-lifecycle, neurosymbolic-interpretability]
   cheng2026empirical:               { threads: [reliable-evaluation, agents-lifecycle] }
   afrin2026not:                     { threads: [efficient-models] }
   mehditabar2025smart:              { threads: [efficient-models] }
   afrin2025quantization:            { threads: [efficient-models] }
-  fang2025smaller:                  { threads: [efficient-models] }
+  fang2025smaller:
+    date: "2025-06-28"
+    threads: [efficient-models]
   afrin2025resource:                { threads: [efficient-models] }
   vitale2025optimizing:             { threads: [reliable-evaluation] }

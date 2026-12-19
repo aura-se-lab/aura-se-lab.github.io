@@ -3,14 +3,24 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
+import Cover from "@/components/Cover.astro";
 import Reach from "@/components/Reach.astro";
-import { lab, foundedLabel } from "@/lib/lab";
-import { publications, metrics } from "@/lib/pubs";
-import { fmtDate } from "@/lib/dates";
+import { lab, foundedLabel, tools } from "@/lib/lab";
+import { firstPublished, publications, metrics, isReviewed, pubDateLabel, venueLabel, shortName } from "@/lib/pubs";
+import { fmtDate, isoDate, buildDate } from "@/lib/dates";
 
 const threads = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
 const people = await getCollection("people");
 const current = people.filter((p) => p.data.status === "current");
+const trace = tools.find((tool) => tool.id === "traceharness");
+
+// Give each direction a concrete question that fits beside the acronym.
+const questions: Record<string, string> = {
+  "efficient-models": "How much energy can we save by compressing a model while preserving code quality?",
+  "neurosymbolic-interpretability": "Can program analysis help us check a model’s explanation of code?",
+  "reliable-evaluation": "When do AI judges agree with developers about the quality of generated code?",
+  "agents-lifecycle": "Can a coding agent take an issue from a bug report to a tested fix?",
+};
 
 const news = (await getCollection("news"))
   .filter((n) => !n.data.draft)
@@ -37,12 +47,15 @@ const blurb = (body: string, max = 190) => {
   return cut.slice(0, cut.lastIndexOf(" ")) + "…";
 };
 
-// Papers with an arXiv copy — not the same set as the preprint bucket, which
-// now means work that has not been accepted anywhere yet.
-const arxivCount = publications.filter((p) => p.arxiv).length;
+// Issue dates can be in the future even for records marked published.
+const today = isoDate(buildDate);
+const published = publications
+  .filter((p) => p.status === "published" && isReviewed(p) && firstPublished(p) <= today)
+  .sort((a, b) => firstPublished(b).localeCompare(firstPublished(a)))
+  .slice(0, 3);
 
 const stats = [
-  { n: String(metrics.total), l: "PUBLICATIONS", href: "/publications/" },
+  { n: String(metrics.total), l: "PUBLICATIONS", href: "/publications/?kind=all" },
   { n: String(metrics.reviewed), l: "PEER-REVIEWED", href: "/publications/?kind=reviewed" },
   { n: String(current.length), l: "LAB MEMBERS", href: "/people/" },
   { n: foundedLabel.split(" ")[1], l: "FOUNDED " + foundedLabel.split(" ")[0].toUpperCase(), href: "/research/" },
@@ -58,17 +71,20 @@ const stats = [
       <div class="left">
         <p class="kicker rv" style="--i:0">
           <span class="pulse" aria-hidden="true"></span>
-          {lab.institution.name.toUpperCase()} · DEPARTMENT OF COMPUTER SCIENCE · EST. {foundedLabel.toUpperCase()}
+          <span>{lab.institution.name.toUpperCase()} <span class="dept">{lab.institution.department.toUpperCase()}</span></span>
         </p>
 
-        <h1 class="display hero rv" style="--i:1">
+        <h1 class="display hero rv" aria-label={lab.acronym.expansion} style="--i:1">
           <span class="ln"><b data-l="0">A</b>I for</span>
           <span class="ln"><b data-l="1">U</b>nderstandable and</span>
           <span class="ln"><b data-l="2">R</b>esponsible</span>
-          <span class="ln"><b data-l="3">A</b>utomation<span class="tail"> in Software Engineering</span></span>
+          <span class="ln"><b data-l="3">A</b>utomation</span>
+          <span class="ln tail">in Software Engineering</span>
         </h1>
 
-        <p class="lead brief rv" style="--i:2">{lab.brief[0]}</p>
+        <p class="lead brief rv" style="--i:2">
+          At the {lab.short_name}, we study how AI writes and reviews code, how much energy it uses, and how developers can check its work.
+        </p>
 
         <div class="cta rv" style="--i:3">
           <a class="btn" href="/research/">Research</a>
@@ -87,38 +103,80 @@ const stats = [
       </div>
 
       <div class="right">
-        <p class="label rv" style="--i:2">FOUR RESEARCH DIRECTIONS</p>
+        <h2 class="label rv" style="--i:2">RESEARCH DIRECTIONS</h2>
         <ul class="areas">
           {threads.map((t, i) => (
             <li class="rv" style={`--i:${3 + i}`}>
               <a class="area" href={`/research/${t.id}/`} data-l={String(i)} style={`--c:var(--a${i + 1})`}>
                 <span class="area-t">
-                  <span class="area-h">{t.data.title}</span>
-                  <span class="area-s">{t.data.short.split(/[—.]/)[0].trim()}</span>
+                  <span class="area-h">{t.data.label ?? t.data.title}</span>
+                  <span class="area-s">{questions[t.id] ?? t.data.short}</span>
                 </span>
                 <span class="area-go" aria-hidden="true">→</span>
               </a>
             </li>
           ))}
         </ul>
+
+        {trace && (
+          <section class="tool rv" style="--i:7">
+            <h2 class="h3">
+              <a href={trace.website ?? `/software/#${trace.id}`}>{trace.name} <span aria-hidden="true">↗</span></a>
+            </h2>
+            <p>Built with <a href="/people/md-zahidul-haque-alvi/">Md Zahidul Haque Alvi</a>. Replay two attempts at the same coding task and see where the agent’s edits or test results diverge.</p>
+            <div class="tool-links">
+              {trace.guide && <a href={trace.guide}>Getting started <span aria-hidden="true">↗</span></a>}
+              {trace.repo && <a href={trace.repo}>GitHub <span aria-hidden="true">↗</span></a>}
+            </div>
+          </section>
+        )}
       </div>
     </div>
 
     <div class="rail">
       <div class="shell rail-in">
-        <a class="rail-cue" href="#news">
-          <span class="rail-tag m">NEWS</span>
-          <span class="rail-t">What the lab has been up to, and how to reach us</span>
-          <span class="rail-ar" aria-hidden="true">↓</span>
-        </a>
-        <div class="rail-r">
-          <span class="rail-meta m">
-            {metrics.total} PUBLICATIONS · {arxivCount} PAPERS ON ARXIV · SYNCED {fmtDate(metrics.updated).toUpperCase()}
-          </span>
-        </div>
+        {lead && (
+          <a class="rail-cue" href={`/news/${lead.id}/`} data-embed={`/news/embed/${lead.id}/`} data-title={lead.data.title}>
+            <span class="rail-tag m">LATEST</span>
+            <span class="rail-t">{lead.data.title}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+        <nav aria-label="On this page">
+          {published.length > 0 && <a href="#papers">Papers ↓</a>}
+          <a href="#news">News ↓</a>
+          <a href="#reach">Contact ↓</a>
+        </nav>
       </div>
     </div>
   </div>
+
+  {published.length > 0 && (
+    <section class="shell papers" id="papers">
+      <header class="news-head">
+        <h2 class="h2">Recent papers</h2>
+        <a class="news-all" href="/publications/?kind=all">All papers →</a>
+      </header>
+      <ul class="papers-list">
+        {published.map((p) => (
+          <li>
+            <a class="paper" href={`/publications/${p.key}/`}>
+              <span class="paper-cover" aria-hidden="true">
+                <span class="paper-art">
+                  <Cover pub={p} cover={coverFor(p.key)} widths={[112, 224]} sizes="112px" />
+                </span>
+              </span>
+              <span>
+                <span class="paper-meta m">{venueLabel(p)} · {p.note?.startsWith("Published online") ? p.note : pubDateLabel(p)}</span>
+                <span class="paper-title">{p.title}</span>
+                <span class="byline">{p.authors.map((a) => shortName(a.name)).join(", ")}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <!-- ── news ───────────────────────────────────────────────────────────── -->
   <section class="news" id="news">
@@ -130,7 +188,7 @@ const stats = [
 
       <div class="nwrap">
         {lead && (
-          <button class="nlead" type="button" data-embed={`/news/embed/${lead.id}/`} data-title={lead.data.title}>
+          <a class:list={["nlead", { illustrated: leadCover }]} href={`/news/${lead.id}/`} data-embed={`/news/embed/${lead.id}/`} data-title={lead.data.title}>
             {leadCover && (
               <span class="nl-cover">
                 <Image src={leadCover} alt="" widths={[190, 380]} sizes="190px" loading="lazy" />
@@ -146,13 +204,13 @@ const stats = [
               <span class="nl-b">{blurb(lead.body ?? "")}</span>
               <span class="nl-go">Read the story →</span>
             </span>
-          </button>
+          </a>
         )}
 
         <ol class="nlist">
           {rest.map((n, i) => (
             <li class="nitem">
-              <button type="button" data-embed={`/news/embed/${n.id}/`} data-title={n.data.title}>
+              <a href={`/news/${n.id}/`} data-embed={`/news/embed/${n.id}/`} data-title={n.data.title}>
                 <span class="m n-i">{String(i + 2).padStart(2, "0")}</span>
                 <span class="n-body">
                   <span class="n-meta">
@@ -162,7 +220,7 @@ const stats = [
                   <span class="n-t">{n.data.title}</span>
                 </span>
                 <span class="n-go" aria-hidden="true">→</span>
-              </button>
+              </a>
             </li>
           ))}
         </ol>
@@ -172,9 +230,9 @@ const stats = [
 
   <Reach />
 
-  <div class="reader" id="nreader" hidden>
+  <dialog class="reader" id="nreader" aria-labelledby="nr-title">
     <div class="r-back" data-close></div>
-    <div class="r-box" role="dialog" aria-modal="true" aria-labelledby="nr-title">
+    <div class="r-box">
       <header class="r-head">
         <div class="r-h-t">
           <p class="m r-h-v">NEWS</p>
@@ -187,13 +245,13 @@ const stats = [
         <iframe id="nr-frame" title="News item"></iframe>
       </div>
     </div>
-  </div>
+  </dialog>
 </Base>
 
 <style>
   .screen {
     position: relative; overflow: hidden;
-    min-height: calc(100dvh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h) - 1px);
     display: flex; flex-direction: column;
   }
   .screen-in {
@@ -220,56 +278,83 @@ const stats = [
   @keyframes drift2 { 0%,100% { transform: translate3d(0,0,0) scale(1.06); } 50% { transform: translate3d(7%,-8%,0) scale(.94); } }
 
   /* ── left ──────────────────────────────────────────────────────────────── */
-  .kicker { display: flex; align-items: center; gap: 9px; font-size: max(8.5px, 0.42vw); color: var(--ink-4); }
+  .left { container-type: inline-size; }
+  .kicker { display: flex; align-items: center; gap: 9px; font-size: clamp(10px, .7vw, 13px); letter-spacing: .07em; color: var(--ink-3); }
+  .dept::before { content: "· "; }
   .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 rgba(194,65,12,.55); animation: pulse 2.6s ease-out infinite; flex-shrink: 0; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(194,65,12,.5); } 70% { box-shadow: 0 0 0 9px rgba(194,65,12,0); } 100% { box-shadow: 0 0 0 0 rgba(194,65,12,0); } }
 
-  .hero { margin-top: clamp(16px, 1.4vh, 26px); font-size: clamp(34px, 4.5vw, 108px); }
+  .hero { margin-top: clamp(16px, 1.4vh, 26px); font-size: clamp(23px, 8.55cqi, 108px); }
   .ln { display: block; }
   .hero b { font-weight: 800; color: var(--brand); position: relative; transition: color .28s ease; }
   .hero b.hot { color: var(--live); }
-  .tail { font-weight: 300; color: var(--ink-3); font-variation-settings: "wdth" 100; letter-spacing: -0.02em; }
+  .tail { margin-top: .08em; font-size: .84em; font-weight: 350; color: var(--ink-3); font-variation-settings: "wdth" 100; letter-spacing: -0.02em; }
 
-  .brief { margin-top: clamp(14px, 2vh, 26px); max-width: 58ch; font-size: clamp(16px, 1.02vw, 23px); }
+  .brief { margin-top: clamp(14px, 2vh, 26px); max-width: 58ch; font-size: clamp(16px, 1.24vw, 23px); text-wrap: pretty; }
   .cta { margin-top: clamp(18px, 2.4vh, 30px); display: flex; flex-wrap: wrap; gap: 10px; }
   .stats {
-    margin-top: clamp(20px, 3vh, 38px); display: flex; flex-wrap: wrap; gap: 0;
+    margin-top: clamp(20px, 3vh, 38px); display: grid; grid-template-columns: repeat(4, 1fr);
     border-top: 1.5px solid var(--rule-3);
   }
-  .stat { padding: clamp(14px, 1.1vw, 22px) clamp(24px, 2vw, 46px) 6px 0; margin-right: clamp(24px, 2vw, 46px); border-right: 1px solid var(--rule); display: block; }
-  .stat:last-child { border-right: 0; }
+  .stat { margin-top: clamp(14px, 1.1vw, 22px); padding: 0 6px 3px 3cqi; border-left: 1px solid var(--rule); }
+  .stat:first-child { padding-left: 0; border-left: 0; }
   .stat-n { display: block; font-variation-settings: "wdth" 112; font-weight: 700; font-size: clamp(26px, 2.2vw, 54px); letter-spacing: -0.03em; line-height: 1; transition: color .2s ease; }
   .stat:hover .stat-n { color: var(--brand); }
-  .stat-l { display: block; margin-top: 7px; font-size: max(8px, 0.4vw); letter-spacing: .1em; color: var(--ink-5); }
+  .stat-l { display: block; margin-top: 7px; font-size: clamp(10px, .69vw, 13px); letter-spacing: .05em; color: var(--ink-3); }
 
   /* ── right ─────────────────────────────────────────────────────────────── */
   .right { min-width: 0; }
-  .right .label { font-size: max(8.5px, 0.42vw); }
-  .areas { margin-top: 12px; display: grid; gap: clamp(8px, 0.5vw, 14px); }
+  .right .label { font-size: clamp(10px, .7vw, 13px); color: var(--ink-3); }
+  .areas { grid-auto-rows: 1fr; margin-top: 12px; display: grid; gap: clamp(8px, 0.5vw, 14px); }
   .area {
     display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: clamp(14px, 0.9vw, 22px);
-    padding: clamp(13px, 1vw, 24px) clamp(15px, 1.1vw, 26px); background: rgba(255,255,255,.72); border: 1px solid var(--rule);
+    height: 100%; padding: clamp(11px, .9vw, 20px) clamp(15px, 1.1vw, 26px); background: rgba(255,255,255,.72); border: 1px solid var(--rule);
     backdrop-filter: blur(6px);
     transition: border-color .24s ease, transform .24s cubic-bezier(.2,.8,.25,1), background .24s ease;
   }
-  .area:hover { border-color: var(--c); transform: translateX(5px); background: #fff; }
+  .area:is(:hover, :focus-visible) { border-color: var(--c); transform: translateX(5px); background: #fff; }
   .area-t { min-width: 0; }
-  .area-h { display: block; font-weight: 700; font-size: clamp(14px, 0.72vw, 20px); line-height: 1.25; letter-spacing: -0.012em; font-variation-settings: "wdth" 106; }
-  .area-s { display: block; margin-top: 4px; font-size: clamp(12.2px, 0.6vw, 16.5px); line-height: 1.35; color: var(--ink-4); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .area-h { display: block; font-weight: 700; font-size: clamp(16px, 1.1vw, 22px); line-height: 1.25; letter-spacing: -0.012em; font-variation-settings: "wdth" 106; }
+  .area-s, .tool p { display: block; margin-top: 4px; font-size: clamp(14px, .94vw, 18px); line-height: 1.4; color: var(--ink-3); text-wrap: pretty; }
   .area-go { color: var(--ink-5); transition: transform .24s ease, color .24s ease; }
   .area:hover .area-go { color: var(--c); transform: translateX(3px); }
 
   /* ── bottom rail ───────────────────────────────────────────────────────── */
   .rail { position: relative; z-index: 2; border-top: 1px solid var(--rule); background: rgba(255,255,255,.8); backdrop-filter: blur(8px); }
-  .rail-in { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; min-height: clamp(52px, 4vh, 72px); padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
-  .rail-cue { display: flex; align-items: center; gap: 14px; min-width: 0; }
-  .rail-ar { color: var(--ink-5); transition: transform .3s cubic-bezier(.2,.8,.25,1), color .2s ease; }
-  .rail-cue:hover .rail-ar { transform: translateY(3px); color: var(--brand); }
-  .rail-cue:hover .rail-t { color: var(--brand); }
-  .rail-tag { font-size: 8px; letter-spacing: .1em; color: #fff; background: var(--ink); padding: 4px 7px; flex-shrink: 0; }
-  .rail-t { font-size: clamp(14px, 0.72vw, 19px); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rail-r { display: flex; align-items: center; gap: 22px; margin-left: auto; }
-  .rail-meta { font-size: 8px; letter-spacing: .09em; color: var(--ink-5); }
+  .rail-in, .rail nav, .rail-cue { display: flex; align-items: center; }
+  .rail-in { min-height: 56px; gap: 24px; }
+  .rail nav { margin-left: auto; gap: clamp(14px, 2vw, 36px); white-space: nowrap; }
+  .rail nav a, .rail-cue { padding: 10px 0; font-weight: 600; font-size: clamp(14px, 1vw, 18px); }
+  .rail-cue { gap: 14px; min-width: 0; text-align: left; }
+  .rail-cue:hover, .rail nav a:hover { color: var(--brand-ink); }
+  .rail-tag { font-size: 10px; letter-spacing: .08em; color: #fff; background: var(--ink); padding: 4px 7px; }
+  .rail-t { font-weight: 500; text-wrap: pretty; }
+
+  .tool {
+    margin-top: 16px; padding: clamp(14px, 1.1vw, 24px); background: var(--a1); color: white;
+  }
+  .tool p { color: var(--on-chrome); }
+  .tool-links { display: flex; gap: 18px; margin-top: 9px; }
+  .tool-links a { font-size: clamp(14px, .92vw, 18px); font-weight: 600; line-height: 1.8; border-bottom: 1px solid #ffffff60; }
+  .tool a:hover { color: #fff; text-decoration: underline; text-underline-offset: .22em; border-color: transparent; }
+  .tool a:focus-visible { outline-color: white; }
+
+  /* Recent papers */
+  .papers, .news, :global(.home #reach) { scroll-margin-top: var(--nav-h); }
+  .papers { padding-top: clamp(38px, 4.5vw, 72px); }
+  .papers-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 2.4vw, 52px); margin-top: 26px; }
+  .paper { display: flex; align-items: flex-start; gap: clamp(14px, 1.15vw, 20px); }
+  .paper-cover {
+    flex: none; width: clamp(76px, 6.5vw, 112px); aspect-ratio: 17/22; overflow: hidden;
+    border: 1px solid var(--rule-2); box-shadow: 0 5px 13px -8px #0b0f0d40; transition: transform .25s ease;
+  }
+  /* Render the shared title-page fallback at shelf size, then reduce it to a thumbnail. */
+  .paper-art { display: block; container-type: inline-size; height: 100%; zoom: .33333; }
+  .paper-meta { display: block; font-size: clamp(10px, .74vw, 13px); letter-spacing: .06em; text-transform: uppercase; color: var(--brand-ink); }
+  .paper-title { display: block; margin: 7px 0; font-size: clamp(16px, 1.16vw, 21px); font-weight: 700; line-height: 1.3; text-wrap: pretty; }
+  .byline { display: block; color: var(--ink-3); font-size: clamp(14px, .91vw, 17px); line-height: 1.45; }
+  .paper:hover .paper-title { color: var(--brand-ink); }
+  .paper:hover .paper-cover { transform: translateY(-3px); }
 
   /* ── news ──────────────────────────────────────────────────────────────── */
   .news { padding: clamp(38px, 4.5vw, 72px) 0 clamp(46px, 5.5vw, 88px); }
@@ -291,14 +376,14 @@ const stats = [
     background: var(--bg-soft); border: 1px solid var(--rule);
     transition: border-color .3s ease, transform .3s cubic-bezier(.2,.8,.25,1), background .3s ease, box-shadow .3s ease;
   }
-  @media (min-width: 560px) { .nlead { grid-template-columns: clamp(120px, 12vw, 190px) minmax(0, 1fr); } }
+  @media (min-width: 560px) { .nlead.illustrated { grid-template-columns: clamp(120px, 12vw, 190px) minmax(0, 1fr); } }
   .nlead::before {
     content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--brand);
     transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.8,.25,1);
   }
   .nlead:hover { border-color: var(--rule-3); transform: translateY(-4px); background: #fff; box-shadow: 0 26px 44px -30px rgba(11,15,13,.5); }
   .nlead:hover::before { transform: scaleX(1); }
-  .nl-cover { display: block; }
+  .nl-cover { display: block; max-width: 190px; }
   .nl-cover :global(img) {
     width: 100%; height: auto; aspect-ratio: 17/22; object-fit: cover; object-position: top center;
     border: 1px solid var(--rule); background: #fff;
@@ -307,9 +392,9 @@ const stats = [
   .nlead:hover .nl-cover :global(img) { transform: translateY(-2px); border-color: var(--rule-2); }
   .nl-text { display: flex; flex-direction: column; min-width: 0; height: 100%; }
   .nl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .nl-k { font-size: 7.5px; letter-spacing: .1em; color: #fff; background: var(--ink); padding: 4px 7px; }
-  .nl-d { font-size: 8.5px; letter-spacing: .09em; color: var(--ink-5); }
-  .nl-p { font-size: 7.5px; letter-spacing: .1em; color: var(--live); }
+  .nl-k { font-size: 10px; letter-spacing: .1em; color: #fff; background: var(--ink); padding: 4px 7px; }
+  .nl-d { font-size: 10px; letter-spacing: .09em; color: var(--ink-5); }
+  .nl-p { font-size: 10px; letter-spacing: .1em; color: var(--live); }
   .nl-t {
     display: block; margin-top: 14px; font-variation-settings: "wdth" 112; font-weight: 800;
     font-size: clamp(20px, 1.62vw, 31px); line-height: 1.14; letter-spacing: -0.026em; color: var(--ink);
@@ -317,50 +402,51 @@ const stats = [
   .nlead:hover .nl-t { color: var(--brand-dk); }
   .nl-b {
     display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
-    margin-top: 11px; font-size: clamp(13.5px, 0.85vw, 15.5px); line-height: 1.6; color: var(--ink-3);
+    margin-top: 11px; font-size: clamp(15px, 1vw, 18px); line-height: 1.6; color: var(--ink-3);
   }
   .nl-go { margin-top: auto; padding-top: 20px; font-size: 14px; font-weight: 700; color: var(--ink); }
   .nlead:hover .nl-go { color: var(--brand); }
 
   /* ── the stack ─────────────────────────────────────────────────────────── */
   .nlist { display: grid; align-content: start; border-top: 1.5px solid var(--rule-3); }
-  .nitem button {
+  .nitem a {
     width: 100%; text-align: left; cursor: pointer;
     display: grid; grid-template-columns: 30px minmax(0, 1fr) 20px; align-items: start; gap: 4px 14px;
     padding: 15px 2px; border-bottom: 1px solid var(--rule);
     transition: padding-left .3s cubic-bezier(.2,.8,.25,1), background .22s ease;
   }
-  .nitem button:hover { padding-left: 10px; background: linear-gradient(90deg, var(--bg-soft), transparent 72%); }
-  .n-i { font-size: 8.5px; letter-spacing: .06em; color: var(--ink-5); padding-top: 4px; }
-  .nitem button:hover .n-i { color: var(--brand); }
+  .nitem a:hover { padding-left: 10px; background: linear-gradient(90deg, var(--bg-soft), transparent 72%); }
+  .n-i { font-size: 10px; letter-spacing: .06em; color: var(--ink-5); padding-top: 4px; }
+  .nitem a:hover .n-i { color: var(--brand); }
   .n-body { min-width: 0; }
   .n-meta { display: flex; align-items: center; gap: 9px; }
-  .n-d { font-size: 8px; letter-spacing: .09em; color: var(--ink-5); }
-  .n-k { font-size: 7.5px; letter-spacing: .09em; color: var(--brand-ink); border: 1px solid rgba(0,144,81,.34); padding: 3px 6px; }
+  .n-d { font-size: 10px; letter-spacing: .09em; color: var(--ink-5); }
+  .n-k { font-size: 10px; letter-spacing: .09em; color: var(--brand-ink); border: 1px solid rgba(0,144,81,.34); padding: 3px 6px; }
   .n-t {
-    display: block; margin-top: 6px; font-size: clamp(14.5px, 0.9vw, 17.5px); font-weight: 700;
+    display: block; margin-top: 6px; font-size: clamp(16px, 1vw, 20px); font-weight: 700;
     line-height: 1.3; letter-spacing: -0.016em; font-variation-settings: "wdth" 104; color: var(--ink);
   }
-  .nitem button:hover .n-t { color: var(--brand); }
+  .nitem a:hover .n-t { color: var(--brand); }
   .n-go { color: var(--ink-5); align-self: center; justify-self: end; transition: transform .24s ease, color .24s ease; }
-  .nitem button:hover .n-go { color: var(--brand); transform: translateX(3px); }
+  .nitem a:hover .n-go { color: var(--brand); transform: translateX(3px); }
 
   /* ── the reader overlay ─────────────────────────────────────────────────── */
-  .reader { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; padding: clamp(10px, 2.4vw, 34px); }
+  .reader::backdrop { background: transparent; }
+  .reader[open] { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: transparent; color: inherit; display: grid; place-items: center; padding: clamp(10px, 2.4vw, 34px); }
   .r-back { position: absolute; inset: 0; background: rgba(11,15,13,.72); backdrop-filter: blur(3px); animation: fade .2s ease; }
-  .r-box { position: relative; width: min(900px, 100%); height: min(760px, 92vh); background: #fff; display: grid; grid-template-rows: auto 1fr; box-shadow: 0 40px 90px -30px rgba(0,0,0,.7); animation: pop .26s cubic-bezier(.2,.8,.25,1); }
+  .r-box { position: relative; width: min(900px, 100%); height: min(760px, 92dvh); background: #fff; display: grid; grid-template-rows: auto 1fr; box-shadow: 0 40px 90px -30px rgba(0,0,0,.7); animation: pop .26s cubic-bezier(.2,.8,.25,1); }
   @keyframes fade { from { opacity: 0; } }
   @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.985); } }
-  .r-head { display: flex; align-items: flex-start; gap: 20px; padding: 11px 18px; border-bottom: 1px solid var(--rule); }
+  .r-head { display: flex; align-items: center; gap: 20px; padding: 11px 18px; border-bottom: 1px solid var(--rule); }
   .r-h-t { min-width: 0; }
-  .r-h-v { font-size: 8px; letter-spacing: .1em; color: var(--brand); }
+  .r-h-v { font-size: 10px; letter-spacing: .1em; color: var(--brand-ink); }
   /* The item below already carries the title as its heading; the bar keeps it
      only for the dialog's accessible name. */
   .r-head h2 {
     position: absolute; width: 1px; height: 1px; margin: -1px;
     padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
-  .r-x { width: 34px; height: 34px; margin-left: auto; flex-shrink: 0; border: 1px solid var(--rule-2); font-size: 14px; color: var(--ink-3); }
+  .r-x { width: 44px; height: 44px; margin-left: auto; flex-shrink: 0; border: 1px solid var(--rule-2); font-size: 14px; color: var(--ink-3); }
   .r-x:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
   .r-body { position: relative; background: var(--bg-soft); }
   .r-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
@@ -370,64 +456,74 @@ const stats = [
   /* Lock the element that actually scrolls, not just the body: with a
      visible scrollbar still reserved, a position:fixed overlay centres in
      the content box and sits half a scrollbar left of screen centre. */
-  body.lock { overflow: hidden; }
-  :global(html:has(body.lock)) { overflow: hidden; }
+  :global(html:has(#nreader[open])) { overflow: hidden; }
 
   /* ── entrance ──────────────────────────────────────────────────────────── */
   .rv { animation: rise .8s cubic-bezier(.19,.86,.28,1) backwards; animation-delay: calc(var(--i) * 90ms + 60ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-  @media (max-width: 1180px) {
-    .screen-in { grid-template-columns: 1fr; align-content: center; gap: 26px; }
-    .right { max-width: 720px; }
+  @media (max-width: 1080px) {
+    .papers-list { grid-template-columns: 1fr; gap: 18px; }
+    .papers-list li + li { border-top: 1px solid var(--rule); padding-top: 18px; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .screen { min-height: 0; }
+    .screen-in { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-top: 30px; padding-bottom: 30px; }
     .aura { inset: -10% 0; filter: blur(52px); }
-    .screen-in { padding-top: 34px; padding-bottom: 40px; }
-    .stat { padding-right: 22px; margin-right: 22px; }
-    .rail-r { width: 100%; }
-    .rail-in { align-items: flex-start; }
-    .rail-cue { align-items: flex-start; }
-    .rail-t { white-space: normal; overflow: visible; }
+    .areas { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (prefers-reduced-motion: reduce) { .rv { animation: none; } .aura i { animation: none; } }
+  @media (max-width: 700px) {
+    .areas { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .rail-in { flex-direction: column; gap: 0; }
+    .rail nav { width: 100%; justify-content: space-between; }
+    .rail-cue { width: 100%; border-bottom: 1px solid var(--rule); }
+  }
+  @container (width < 485px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(odd) { padding-left: 0; border-left: none; }
+    .cta { gap: 6px; }
+    .cta a { padding: 0 4px; flex: auto; justify-content: center; font-size: clamp(13px, 4cqi, 14.5px); font-variation-settings: "wdth" 100; }
+    .dept { display: block; }
+    .dept::before { content: none; }
+  }
+  @media (max-width: 559px) {
+    .news-head { gap: 12px; }
+    .news-head .h2 { font-size: clamp(22px, 6.8vw, 28px); }
+    .news-all { font-size: 14px; }
+    .nl-cover { display: none; }
+    .nitem a { grid-template-columns: 1fr 20px; }
+    .n-i { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .aura i, .pulse { animation: none; }
+    .area:hover, .area:hover .area-go, .paper:hover .paper-cover, .nlead:hover { transform: none; }
+  }
 </style>
 
 <script>
   // ── news reader: the item opens over the page rather than navigating away
-  const nreader = document.getElementById("nreader")!;
+  const nreader = document.getElementById("nreader") as HTMLDialogElement;
   const nframe = document.getElementById("nr-frame") as HTMLIFrameElement;
   const nload = document.getElementById("nr-load")!;
   const ntitle = document.getElementById("nr-title")!;
-  let nlast: HTMLElement | null = null;
-
-  function openNews(btn: HTMLElement) {
-    nlast = document.activeElement as HTMLElement;
-    ntitle.textContent = btn.dataset.title ?? "";
-    nload.hidden = false;
-    nframe.src = btn.dataset.embed!;
-    nreader.hidden = false;
-    document.body.classList.add("lock");
-    (nreader.querySelector(".r-x") as HTMLElement)?.focus();
-  }
-  function closeNews() {
-    nreader.hidden = true;
-    nframe.src = "about:blank";
-    document.body.classList.remove("lock");
-    nlast?.focus();
-  }
   nframe.addEventListener("load", () => {
     if (nframe.src !== "about:blank") nload.hidden = true;
   });
-  document.querySelectorAll<HTMLElement>("[data-embed]").forEach((b) =>
-    b.addEventListener("click", () => openNews(b))
-  );
-  nreader.addEventListener("click", (e) => {
-    if ((e.target as HTMLElement).closest("[data-close]")) closeNews();
+  document.querySelectorAll<HTMLAnchorElement>("[data-embed]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !nreader.showModal) return;
+      event.preventDefault();
+      ntitle.textContent = link.dataset.title ?? "";
+      nload.hidden = false;
+      nframe.src = link.dataset.embed!;
+      nreader.showModal();
+    });
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !nreader.hidden) closeNews();
+  nreader.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("[data-close]")) nreader.close();
+  });
+  nreader.addEventListener("close", () => {
+    nframe.src = "about:blank";
   });
 
   // Hovering a research area lights its letter in the headline.

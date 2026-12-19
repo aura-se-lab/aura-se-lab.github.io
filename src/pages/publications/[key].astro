@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
-import { publications, pubLinks, displayName, isReviewed, pubDateLabel, bucketOf, venueLabel } from "@/lib/pubs";
+import { firstPublished, publications, pubLinks, displayName, isReviewed, pubDateLabel, bucketOf, venueLabel } from "@/lib/pubs";
 import { ArrowLeft, ExternalLink, FileText, CodeXml, Database, Presentation, Video, Copy, Quote } from "@lucide/astro";
 
 export async function getStaticPaths() {
@@ -12,8 +12,12 @@ export async function getStaticPaths() {
 const { pub: p } = Astro.props;
 const coverMods = import.meta.glob<{ default: ImageMetadata }>("../../assets/papers/*.jpg", { eager: true });
 const cover = coverMods[`../../assets/papers/${p.key}.jpg`]?.default;
-const readable = p.arxiv ? `https://arxiv.org/pdf/${p.arxiv}` : null;
-const links = pubLinks(p);
+// Some records supply the DOI landing page in the PDF field.
+const pdf = p.pdf && !/^https?:\/\/(?:dx\.)?doi\.org\//i.test(p.pdf)
+  ? p.pdf.replace(/^http:\/\/arxiv\.org\//, "https://arxiv.org/")
+  : undefined;
+const readable = p.arxiv ? `https://arxiv.org/pdf/${p.arxiv}` : pdf;
+const links = pubLinks({ ...p, pdf });
 const icon: Record<string, any> = { doi: ExternalLink, arxiv: FileText, pdf: FileText, code: CodeXml, data: Database, slides: Presentation, video: Video, url: ExternalLink };
 const threads = (await getCollection("research")).filter((t) => p.threads?.includes(t.id)).sort((a, b) => a.data.order - b.data.order);
 const tldr = p.sources?.tldr;
@@ -36,8 +40,7 @@ if (p.pages) {
 }
 if (p.doi) meta.push({ name: "citation_doi", content: p.doi });
 if (p.arxiv) meta.push({ name: "citation_arxiv_id", content: p.arxiv });
-const pdf = links.find((l) => l.kind === "pdf")?.href;
-if (pdf) meta.push({ name: "citation_pdf_url", content: pdf });
+if (readable) meta.push({ name: "citation_pdf_url", content: readable });
 if (p.publisher) meta.push({ name: "citation_publisher", content: p.publisher });
 
 const jsonLd = {
@@ -46,7 +49,7 @@ const jsonLd = {
   headline: p.title,
   name: p.title,
   author: p.authors.map((a) => ({ "@type": "Person", name: displayName(a.name), ...(a.member ? { url: `${site}/people/${a.member}/` } : {}) })),
-  datePublished: p.date ?? String(p.year),
+  datePublished: firstPublished(p),
   isPartOf: { "@type": p.type === "journal" || p.type === "magazine" ? "Periodical" : "PublicationEvent", name: p.venue_info?.name ?? p.venue_raw },
   ...(p.doi ? { sameAs: `https://doi.org/${p.doi}`, identifier: { "@type": "PropertyValue", propertyID: "DOI", value: p.doi } } : {}),
   ...(p.abstract ? { abstract: p.abstract } : {}),
@@ -58,7 +61,7 @@ const jsonLd = {
 const desc = (p.abstract ?? tldr ?? `${p.title} — ${p.venue_info?.name ?? p.venue_raw} (${p.year}).`).slice(0, 300);
 ---
 
-<Base title={p.title} description={desc} image={`/og/publications-${p.key}.png`} type="article" meta={meta} jsonLd={jsonLd} publishedTime={p.date}>
+<Base title={p.title} description={desc} image={`/og/publications-${p.key}.png`} type="article" meta={meta} jsonLd={jsonLd} publishedTime={firstPublished(p)}>
   <section class="page-hero">
     <div class="shell">
       <p class="caption"><a href="/publications/">Publications</a> · <span class="caption-num">{venueLabel(p)}</span> · {pubDateLabel(p)}</p>
@@ -78,6 +81,7 @@ const desc = (p.abstract ?? tldr ?? `${p.title} — ${p.venue_info?.name ?? p.ve
         {p.award && <span class="tag tag--accent">{p.award}</span>}
         {p.venue_info?.rank && <span class="tag">{p.venue_info.rank}</span>}
       </p>
+      {p.note && <p class="paper-note mt-1">{p.note}</p>}
       <div class="btn-row mt-3">
         {links.map((l, i) => {
           const I = icon[l.kind] ?? ExternalLink;
@@ -120,7 +124,7 @@ const desc = (p.abstract ?? tldr ?? `${p.title} — ${p.venue_info?.name ?? p.ve
         <p class="caption mt-6" id="bibtex">// BibTeX</p>
         <div class="bib mt-2">
           <pre class="mono" tabindex="0" role="region" aria-label="BibTeX entry"><code>{p.bibtex}</code></pre>
-          <button type="button" class="bib-copy" data-copy={p.bibtex}><Copy />Copy</button>
+          <button type="button" class="bib-copy" aria-live="polite" data-copy={p.bibtex}><Copy />Copy</button>
         </div>
       </div>
       <aside class="paper-aside">
@@ -157,17 +161,30 @@ const desc = (p.abstract ?? tldr ?? `${p.title} — ${p.venue_info?.name ?? p.ve
 </Base>
 
 <style>
+  .paper-title, .paper-grid { overflow-wrap: anywhere; }
+  .paper-note { font-size: 14px; font-weight: 600; color: var(--brand-ink); }
+  .paper-grid > *, .es-v { min-width: 0; }
+  .es-v { margin: 0; }
+  .es-v a { text-decoration: underline; text-underline-offset: 3px; }
+  .es-v a:hover { color: var(--brand-ink); }
+  .btn-row :global(svg) { width: 17px; height: 17px; }
+  @media (max-width: 600px) {
+    .btn-row { gap: 6px; }
+    .btn { gap: 6px; font-size: 14px; padding: 0 12px; }
+    .paper-grid .es-row { grid-template-columns: 78px minmax(0, 1fr); gap: 6px; }
+  }
   .paper-title { font-size: clamp(26px, 3.2vw, 44px); line-height: 1.12; font-weight: 400; letter-spacing: -0.022em; max-width: 30ch; }
   .paper-authors { font-size: clamp(16px, 1.4vw, 19px); color: var(--ink-mute); }
   .au--member { color: var(--ink); font-weight: 600; }
   .paper-venue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: var(--ink-mute); }
-  .paper-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
+  .paper-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   @media (min-width: 1000px) { .paper-grid { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 72px; } }
-  .tldr { padding: 18px 20px; border-left: 2px solid var(--accent); background: var(--accent-tint); border-radius: 0 8px 8px 0; }
+  .tldr { margin-top: 0; padding: 18px 20px; border-left: 2px solid var(--accent); background: var(--accent-tint); border-radius: 0 8px 8px 0; }
   .tldr-text { margin-top: 8px; font-size: 16.5px; line-height: 1.5; color: var(--accent-deep); }
+  #bibtex { scroll-margin-top: calc(var(--nav-h) + 24px); }
   .bib { position: relative; }
-  .bib pre { margin: 0; padding: 14px 16px; background: var(--bg-soft); border: var(--hair) solid var(--line-soft); border-radius: 8px; font-size: 12.5px; line-height: 1.55; overflow-x: auto; color: var(--ink-mid); }
-  .bib-copy { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 8px; background: #fff; border: var(--hair) solid var(--line-soft); border-radius: 4px; color: var(--ink-mute); }
+  .bib pre { white-space: pre-wrap; margin: 0; padding: 14px 16px; background: var(--bg-soft); border: var(--hair) solid var(--line-soft); border-radius: 8px; font-size: 12.5px; line-height: 1.55; overflow-x: auto; color: var(--ink-mid); }
+  .bib-copy { position: absolute; bottom: calc(100% + 6px); top: auto; right: 0; display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 8px; background: #fff; border: var(--hair) solid var(--line-soft); border-radius: 4px; color: var(--ink-mute); }
   .bib-copy:hover { color: var(--accent); border-color: var(--accent); }
   .bib-copy :global(svg) { width: 11px; height: 11px; }
   .firstpage { margin: 0; }
@@ -178,7 +195,7 @@ const desc = (p.abstract ?? tldr ?? `${p.title} — ${p.venue_info?.name ?? p.ve
   /* ── abstract, to one measure ──────────────────────────────────────────── */
   .abs { position: relative; }
   .abs-body { --lines: 15; }
-  .abs:not(.open) .abs-body {
+  .abs.collapsible:not(.open) .abs-body {
     display: -webkit-box; -webkit-line-clamp: var(--lines); -webkit-box-orient: vertical; overflow: hidden;
   }
   .abs:not(.open).over::after {
@@ -194,12 +211,20 @@ const desc = (p.abstract ?? tldr ?? `${p.title} — ${p.venue_info?.name ?? p.ve
 <script>
   document.querySelectorAll<HTMLButtonElement>(".bib-copy").forEach((btn) =>
     btn.addEventListener("click", async () => {
+      const old = btn.innerHTML;
+      btn.disabled = true;
       try {
         await navigator.clipboard.writeText(btn.dataset.copy ?? "");
-        const old = btn.innerHTML;
         btn.textContent = "Copied";
-        setTimeout(() => (btn.innerHTML = old), 1400);
-      } catch {}
+      } catch {
+        const selection = window.getSelection();
+        selection?.selectAllChildren(btn.parentElement!.querySelector("code")!);
+        btn.textContent = "Copy selected text manually";
+      }
+      setTimeout(() => {
+        btn.innerHTML = old;
+        btn.disabled = false;
+      }, 2200);
     })
   );
 </script>
@@ -209,11 +234,18 @@ const desc = (p.abstract ?? tldr ?? `${p.title} — ${p.venue_info?.name ?? p.ve
   for (const box of document.querySelectorAll<HTMLElement>(".abs")) {
     const body = box.querySelector<HTMLElement>(".abs-body")!;
     const btn = box.querySelector<HTMLButtonElement>(".abs-more")!;
-    if (body.scrollHeight <= body.clientHeight + 2) continue;
-    box.classList.add("over");
-    btn.hidden = false;
+    box.classList.add("collapsible");
+    const checkHeight = () => {
+      const over = box.classList.contains("open") || body.scrollHeight > body.clientHeight + 2;
+      box.classList.toggle("over", over);
+      btn.hidden = !over;
+    };
+    new ResizeObserver(checkHeight).observe(body);
+    checkHeight();
+    btn.setAttribute("aria-expanded", "false");
     btn.addEventListener("click", () => {
       const open = box.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
       btn.textContent = open ? "Show less" : "Show the full abstract";
     });
   }

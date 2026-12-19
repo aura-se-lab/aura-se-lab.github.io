@@ -2,8 +2,9 @@
 import type { ImageMetadata } from "astro";
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
+import { Search } from "@lucide/astro";
 import Cover from "@/components/Cover.astro";
-import { publications, metrics, bucketOf, isReviewed, toAppear, venueLabel, shortName } from "@/lib/pubs";
+import { publications, metrics, bucketOf, isReviewed, toAppear, venueLabel, displayName, shortName } from "@/lib/pubs";
 import { fmtDate } from "@/lib/dates";
 
 const covers = import.meta.glob<{ default: ImageMetadata }>("../../assets/papers/*.jpg", { eager: true });
@@ -13,6 +14,10 @@ for (const [path, mod] of Object.entries(covers)) {
 }
 
 const threads = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
+
+const members = (await getCollection("people"))
+  .filter((m) => publications.some((p) => p.authors.some((a) => a.member === m.id)))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
 
 const sorted = [...publications].sort((a, b) => (b.date ?? String(b.year)).localeCompare(a.date ?? String(a.year)));
 const years = [...new Set(sorted.map((p) => p.year))].sort((a, b) => b - a);
@@ -29,11 +34,12 @@ const n = {
 
 // A bucket with nothing in it is not a filter, it is a dead end.
 const kinds = [
+  { v: "all", l: "All", c: n.all },
   { v: "reviewed", l: "Peer-reviewed", c: n.reviewed },
   { v: "preprint", l: "Preprints", c: n.preprint },
   { v: "magazine", l: "Magazine", c: n.magazine },
   { v: "other", l: "Other", c: n.other },
-].filter((k) => k.c > 0).concat([{ v: "all", l: "All", c: n.all }]);
+].filter((k) => k.c > 0);
 ---
 
 <Base
@@ -46,39 +52,44 @@ const kinds = [
       <header class="page-head">
         <div class="row">
           <div>
-            <p class="label">{n.all} ITEMS</p>
+            <p class="label">{n.reviewed} PEER-REVIEWED · {n.preprint} PREPRINTS</p>
             <h1 class="h2" style="margin-top:8px">Publications</h1>
           </div>
           <div class="head-links">
-            <a class="tg" href="/aura.bib" download>BIBTEX, ALL PAPERS</a>
+            <a class="tg" href="/aura.bib" download>DOWNLOAD BIBTEX ↓</a>
             <a class="tg" href="/publications.xml">RSS</a>
-            <span class="tg tg-a">SYNCED {fmtDate(metrics.updated).toUpperCase()}</span>
+            <span class="tg tg-a">UPDATED {fmtDate(metrics.updated).toUpperCase()}</span>
           </div>
         </div>
-        <p class="lead">Click a cover for the record; the paper itself is on arXiv or at the publisher. Records sync from DBLP, Crossref, Semantic Scholar and arXiv.</p>
       </header>
 
-      <nav class="index" aria-label="Jump to a year">
-        <span class="ix-l m">YEAR</span>
-        <button class="ix on" data-f="year" data-v="all">All<span class="m">{n.all}</span></button>
-        {years.map((y) => (
-          <button class="ix" data-f="year" data-v={String(y)}>{y}<span class="m">{yearCount(y)}</span></button>
-        ))}
-      </nav>
-
-      <div class="bar" role="toolbar" aria-label="Filters">
-        <div class="grp">
+      <div class="bar" role="group" aria-label="Filter publications">
+        <label class="search">
+          <Search size={17} aria-hidden="true" />
+          <input type="search" id="query" aria-label="Search by title, author, venue, DOI or arXiv ID" placeholder="Title, author, venue or ID" />
+        </label>
+        <select id="member" aria-label="Lab author">
+          <option value="">All lab authors</option>
+          {members.map((m) => <option value={m.id}>{m.data.name}</option>)}
+        </select>
+        <div class="grp" role="group" aria-label="Publication type">
           {kinds.map((k, i) => (
             <button class:list={["chip", { on: i === 0 }]} data-f="kind" data-v={k.v}>
               {k.l}<span class="m">{k.c}</span>
             </button>
           ))}
         </div>
+        <div class="index" role="group" aria-label="Publication year">
+          <button class="ix on" data-f="year" data-v="all">All years<span class="m">{n.all}</span></button>
+          {years.map((y) => (
+            <button class="ix" data-f="year" data-v={String(y)}>{y}<span class="m">{yearCount(y)}</span></button>
+          ))}
+        </div>
         {/* A paper can sit under more than one direction, so these are
             checkboxes, not a picker: tick any, see everything that touches
             them. None ticked means no filter at all. */}
         <fieldset class="dirs">
-          <legend class="m dirs-l">DIRECTIONS</legend>
+          <legend class="vh">Research directions</legend>
           {threads.map((t, i) => (
             <label class="dir" style={`--c:var(--a${i + 1})`}>
               <input type="checkbox" data-dir={t.id} />
@@ -90,9 +101,14 @@ const kinds = [
         </fieldset>
       </div>
 
+      <div class="results" role="status">
+        <span class="count m" id="count"></span>
+        <button id="more" hidden></button>
+        <button id="reset" hidden>Clear filters</button>
+      </div>
       <div class="shelfwrap">
         <h2 class="vh">Publications</h2>
-        <ul class="shelf" id="shelf">
+        <ul class="shelf" id="shelf" tabindex="-1">
           {sorted.map((p) => {
             const cover = coverOf[p.key];
             const reviewed = isReviewed(p);
@@ -102,11 +118,8 @@ const kinds = [
                 data-kind={bucketOf(p)}
                 data-year={String(p.year)}
                 data-threads={(p.threads ?? []).join(" ")}
-                data-title={p.title}
-                data-authors={p.authors.map((a) => a.name).join(", ")}
-                data-venue={`${venueLabel(p)} ${p.venue_raw ?? ""}`}
-                data-venuekey={venueLabel(p)}
-                data-href={`/publications/${p.key}/`}
+                data-members={p.authors.map((a) => a.member).filter(Boolean).join(" ")}
+                data-search={[p.title, ...p.authors.map((a) => displayName(a.name)), venueLabel(p), p.venue_raw, p.venue_info?.name, p.year, p.doi, p.arxiv, p.note, ...(p.keywords ?? [])].join(" ")}
               >
                 {/* The cover opens the record. Reading the paper itself happens
                     on arXiv or at the publisher, not in a frame inside this page. */}
@@ -122,8 +135,10 @@ const kinds = [
                     {toAppear(p) && <span class="m soon">TO APPEAR</span>}
                   </p>
                   <h3 class="m-t"><a href={`/publications/${p.key}/`}>{p.title}</a></h3>
-                  {/* A drawn cover already carries the byline; only a scan needs it repeated. */}
-                  {cover && <p class="m-a">{p.authors.map((a) => shortName(a.name)).join(", ")}</p>}
+                  <p class="m-a">{p.authors.map((a, i) => (
+                    <>{i > 0 && ", "}{a.member ? <strong>{shortName(a.name)}</strong> : shortName(a.name)}</>
+                  ))}</p>
+                  {p.note && <p class="note">{p.note}</p>}
                   <p class="m-l">
                     {p.doi && <a class="tg" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI</a>}
                     {p.arxiv && <a class="tg" href={`https://arxiv.org/abs/${p.arxiv}`} target="_blank" rel="noopener">ARXIV</a>}
@@ -139,11 +154,11 @@ const kinds = [
             );
           })}
         </ul>
-        <p class="none" id="none" hidden>Nothing matches those filters.</p>
+        <p class="none" id="none" hidden>No papers match. Try a shorter search or clear the filters.</p>
       </div>
 
       <div class="pager" id="pager">
-        <span class="count m" id="count" aria-live="polite"></span>
+        <span class="count m" id="range"></span>
         <div class="pbtns" id="pbtns"></div>
       </div>
     </div>
@@ -153,48 +168,45 @@ const kinds = [
 
 <style>
   .head-links { display: flex; flex-wrap: wrap; gap: 6px; }
-  .index {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+  .page-head { margin-bottom: 16px; }
+  .bar { display: grid; grid-template-columns: 1fr auto; gap: 12px 18px; }
+  .search, select {
+    color: var(--ink-2); border: 1px solid var(--rule-2); background: var(--bg); border-radius: 0;
+    font: inherit; font-size: 15px; padding: 0 12px; min-width: 0; height: 42px;
   }
-  .ix-l { font-size: 8px; letter-spacing: .11em; color: var(--ink-5); margin-right: 8px; }
-  .ix {
-    display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 11px;
-    font-size: 14px; font-weight: 600; font-variation-settings: "wdth" 104;
-    color: var(--ink-3); border: 1px solid transparent;
-    transition: color .18s ease, background .18s ease, border-color .18s ease;
+  .search { display: flex; align-items: center; gap: 10px; }
+  .search:focus-within { border-color: var(--brand); outline: 1px solid var(--brand); }
+  .search input { background: none; padding: 0; border: none; font: inherit; width: 100%; min-width: 0; height: 100%; outline: none; }
+  .index, .grp { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .ix, .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 0 11px; min-height: 34px;
+    font-size: 14px; font-weight: 600;
   }
-  .ix .m { font-size: 8px; color: var(--ink-5); }
-  .ix:hover { color: var(--ink); border-color: var(--rule-2); }
-  .ix.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .ix.on .m { color: var(--on-chrome-3); }
-  .ix.empty { opacity: .34; }
-  .ix.empty:hover { color: var(--ink-3); border-color: transparent; }
-
-  .bar { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .grp { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; min-width: 0; max-width: 100%; }
-  .sel {
-    font: inherit; font-size: 12.5px; height: 32px; padding: 0 10px; color: var(--ink-2);
-    background: #fff; border: 1px solid var(--rule-2); border-radius: 0;
-    max-width: 100%; min-width: 0; flex-shrink: 1;
-  }
+  .ix { color: var(--ink-3); border: 1px solid transparent; }
+  .ix .m, .chip .m, .dir-n { font-size: 10px; font-weight: 400; color: var(--ink-5); }
+  .ix:hover { border-color: var(--rule-2); }
+  .ix.on { background: var(--ink); color: #fff; }
+  .ix.on .m, .chip.on .m { color: var(--on-chrome-2); }
+  .results { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 10px 0; min-height: 32px; }
+  .results button { font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+  #more { color: var(--brand-ink); }
+  #reset { margin-left: auto; }
 
   /* ── shelf ─────────────────────────────────────────────────────────────── */
-  .shelfwrap { min-height: 40vh; }
+  .shelfwrap { min-height: 30vh; }
   .shelf {
     display: grid; gap: 26px 22px;
-    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+    scroll-margin-top: calc(var(--nav-h) + 15px);
   }
-  .card { display: grid; grid-template-rows: auto 1fr; gap: 12px; }
+  .card { padding: 14px; min-width: 0; overflow-wrap: anywhere; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px; }
   /* ── direction checkboxes ───────────────────────────────────────────────── */
   .dirs {
-    display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 0; border: 0;
+    display: flex; align-items: center; gap: 6px; grid-column: 1 / -1; margin: 0; padding: 0; border: 0;
     width: 100%; min-width: 0;
   }
-  .dirs-l { padding: 0 8px 0 0; font-size: 8px; letter-spacing: .12em; color: var(--ink-5); }
-  /* The four share the row evenly and never wrap: one line, always. */
   .dir {
-    display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 10px;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 10px;
     border: 1px solid var(--rule-2); cursor: pointer; user-select: none;
     flex: 1 1 0; min-width: 0;
     transition: border-color .18s ease, background .18s ease;
@@ -213,22 +225,33 @@ const kinds = [
   }
   .dir-t {
     font-size: 13px; font-weight: 600; color: var(--ink-3);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    line-height: 1.2; overflow-wrap: anywhere;
   }
-  .dir-n { font-size: 8px; color: var(--ink-5); }
+  .dir-n { margin-left: auto; }
   .dir:has(input:checked) { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); }
   .dir:has(input:checked) .dir-b { background: var(--c); border-color: var(--c); }
   .dir:has(input:checked) .dir-b::after { opacity: 1; }
   .dir:has(input:checked) .dir-t { color: var(--ink); }
   .dir:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
 
-  /* Four across only holds while there is width for it. Below that the row
-     becomes a two-by-two grid rather than four slivers. */
-  @media (max-width: 900px) {
+  @media (max-width: 1050px) {
     .dirs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .dirs-l { grid-column: 1 / -1; }
-    .dir { height: 32px; padding: 0 10px 0 9px; gap: 7px; }
+  }
+  @media (max-width: 850px) {
+    .bar { grid-template-columns: 1fr; gap: 8px; }
+    .search, select { font-size: 16px; }
+    .index, .grp { gap: 4px; }
+    .ix, .chip { flex: auto; justify-content: center; min-height: 36px; padding: 0 4px; gap: 4px; font-size: 13px; }
+    .dir { min-height: 42px; padding: 5px 7px; gap: 6px; }
     .dir-t { font-size: 12px; }
+  }
+  @media (max-width: 520px) {
+    .shelf { gap: 16px; }
+    .card { grid-template-columns: 26% minmax(0, 1fr); align-items: start; padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); grid-template-rows: auto; }
+    .card .m-l { gap: 4px; }
+    .ix .m, .dir-n { display: none; }
+    .card .m-l .tg { padding: 6px 5px; }
+    .ix, .chip { font-size: 12px; }
   }
 
   .card[hidden] { display: none; }
@@ -248,23 +271,26 @@ const kinds = [
   .scrim-in { color: #fff; font-weight: 700; font-size: 13.5px; border: 1px solid rgba(255,255,255,.5); padding: 8px 15px; }
   .card:hover .scrim, .cover:focus-visible .scrim { opacity: 1; }
 
-  .meta { display: grid; grid-template-rows: auto auto 1fr auto; gap: 5px; }
-  .m-1 { display: flex; align-items: baseline; gap: 8px; }
-  .v { font-family: var(--mono); font-size: 8px; letter-spacing: .07em; color: #fff; background: var(--ink); padding: 3px 6px; }
+  .meta { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 5px; }
+  .m-1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .v { font-family: var(--mono); font-size: 10px; letter-spacing: .07em; color: #fff; background: var(--ink); padding: 3px 6px; }
   .v-pre { background: #fff; color: var(--ink-4); border: 1px solid var(--rule-2); }
-  .yr { font-size: 8px; color: var(--ink-5); }
+  .yr { font-size: 10px; color: var(--ink-5); }
   /* Accepted, not yet in an issue — the card should not imply page numbers. */
   .soon { font-size: 8px; letter-spacing: .07em; color: var(--brand-ink); border: 1px solid var(--brand); padding: 2px 5px; }
   .m-t { font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: -0.014em; font-variation-settings: "wdth" 104; }
   .m-t a:hover { color: var(--brand); }
   .m-a { font-size: 12px; color: var(--ink-4); line-height: 1.4; }
   /* Always the last row, so a card without a byline still lines up with one that has it. */
-  .m-l { grid-row: -1; display: flex; flex-wrap: wrap; gap: 5px; padding-top: 3px; }
-  .none { padding: 60px 0; color: var(--ink-4); }
+  .note { font-size: 12px; font-weight: 600; color: var(--brand-ink); }
+  .m-l { grid-row: 5; display: flex; flex-wrap: wrap; gap: 5px; padding-top: 3px; }
+  .m-l .tg { font-size: 9px; padding: 5px 6px; color: var(--ink-2); }
+  .m-a strong { color: var(--ink-2); font-weight: 600; }
+  .none { padding: 20px 0; color: var(--ink-4); }
 
   /* ── pager ─────────────────────────────────────────────────────────────── */
   .pager { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); }
-  .count { font-size: 8.5px; letter-spacing: .09em; color: var(--ink-5); }
+  .count { font-size: 10px; letter-spacing: .09em; color: var(--ink-5); }
   .pbtns { display: flex; flex-wrap: wrap; gap: 5px; }
   /* The pager buttons are built by the script below, so they carry no
      scope attribute — these rules have to reach out of the scope to land. */
@@ -282,52 +308,69 @@ const kinds = [
   const pbtns = document.getElementById("pbtns")!;
   const noneEl = document.getElementById("none")!;
 
-  const ixButtons = [...document.querySelectorAll<HTMLButtonElement>(".ix")];
-  const syncIndex = () => ixButtons.forEach((b) => b.classList.toggle("on", b.dataset.v === state.year));
-
-  const state: Record<string, string> = { kind: "reviewed", year: "all" };
-  /** Ticked research directions. Empty means no direction filter at all. */
-  const dirs = new Set<string>();
+  const range = document.getElementById("range")!;
+  const more = document.getElementById("more")!;
+  const reset = document.getElementById("reset")!;
+  const query = document.querySelector<HTMLInputElement>("#query")!;
+  const member = document.querySelector<HTMLSelectElement>("#member")!;
+  const filters = [...document.querySelectorAll<HTMLButtonElement>(".bar button[data-f]")];
   const dirBoxes = [...document.querySelectorAll<HTMLInputElement>("input[data-dir]")];
-  let page = 1;
+  const sp = new URLSearchParams(location.search);
+  const state: Record<string, string> = { kind: "all", year: "all" };
+  for (const { dataset: { f, v } } of filters) {
+    if (f && v && sp.get(f) === v) state[f] = v;
+  }
+  const initialDirs = (sp.get("dir") ?? "").split(",");
+  for (const box of dirBoxes) box.checked = initialDirs.includes(box.dataset.dir!);
+  query.value = sp.get("q") ?? "";
+  member.value = [...member.options].find((o) => o.value === sp.get("member"))?.value ?? "";
+  let page = Math.max(1, Math.floor(Number(sp.get("p"))) || 1);
 
-  // ── how many cards fit: columns from the grid, rows from the viewport ────
-  // Three rows is the target: on a 14" laptop that is 5 x 3 = 15 papers per page.
   function perPage() {
-    const cols = getComputedStyle(shelf).gridTemplateColumns.split(" ").filter(Boolean).length || 5;
+    const cols = getComputedStyle(shelf).gridTemplateColumns.split(" ").length;
     const rows = window.innerHeight >= 1500 ? 4 : window.innerHeight >= 620 ? 3 : 2;
-    return Math.max(cols, cols * rows);
+    return cols === 1 ? 6 : cols * rows;
   }
 
-  function cols() {
-    const w = window.innerWidth;
-    const c = w >= 2100 ? 7 : w >= 1700 ? 6 : w >= 1360 ? 5 : w >= 1040 ? 4 : w >= 760 ? 3 : 2;
-    shelf.style.setProperty("--cols", String(c));
-    return c;
-  }
-
-  function matches(c: HTMLElement, skip?: string) {
-    if (state.kind !== "all" && c.dataset.kind !== state.kind) return false;
-    if (skip !== "year" && state.year !== "all" && c.dataset.year !== state.year) return false;
-    // Ticked directions are a union: a paper matching any of them shows.
-    if (dirs.size && !(c.dataset.threads ?? "").split(" ").some((t) => dirs.has(t))) return false;
-    return true;
-  }
-
+  const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  const index = new Map(cards.map((c) => [c, normalize(c.dataset.search!)]));
   function render() {
-    cols();
-    // The index counts what each year would show under the other active filters,
-    // so "2026 · 12" never promises papers the kind filter is hiding.
-    const forYear = cards.filter((c) => matches(c, "year"));
-    for (const b of ixButtons) {
-      const v = b.dataset.v!;
-      const nn = v === "all" ? forYear.length : forYear.filter((c) => c.dataset.year === v).length;
-      const tag = b.querySelector(".m");
-      if (tag) tag.textContent = String(nn);
-      b.classList.toggle("empty", nn === 0);
+    const dirs = dirBoxes.filter((b) => b.checked).map((b) => b.dataset.dir!);
+    const terms = normalize(query.value.trim())
+      .replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|https?:\/\/arxiv\.org\/(?:abs|pdf)\/|(?:doi|arxiv):\s*)/, "")
+      .replace(/\.pdf$/, "").split(/\s+/);
+    const found = cards.filter((c) =>
+      (!member.value || c.dataset.members!.split(" ").includes(member.value)) &&
+      terms.every((term) => index.get(c)!.includes(term))
+    );
+    // Count each choice with the other filters applied. Directions form a union.
+    const inYear = (c: HTMLElement) => state.year === "all" || state.year === c.dataset.year;
+    const inKind = (c: HTMLElement) => state.kind === "all" || state.kind === c.dataset.kind;
+    const byDir = found.filter((c) => !dirs.length || c.dataset.threads!.split(" ").some((t) => dirs.includes(t)));
+    const byYear = byDir.filter(inYear);
+    const byKind = byDir.filter(inKind);
+    for (const b of filters) {
+      const f = b.dataset.f!, v = b.dataset.v!;
+      const pool = f === "kind" ? byYear : byKind;
+      const n = pool.filter((c) => v === "all" || c.dataset[f] === v).length;
+      b.querySelector(".m")!.textContent = String(n);
+      b.classList.toggle("on", v === state[f]);
+      b.setAttribute("aria-pressed", String(v === state[f]));
+    }
+    const byYearAndKind = found.filter((c) => inYear(c) && inKind(c));
+    for (const b of dirBoxes) {
+      const n = byYearAndKind.filter((c) => c.dataset.threads!.split(" ").includes(b.dataset.dir!)).length;
+      b.parentElement!.querySelector(".dir-n")!.textContent = String(n);
     }
 
-    const hits = cards.filter((c) => matches(c));
+    const hits = byYear.filter(inKind);
+    const extra = byYear.length - hits.length;
+    more.hidden = !extra || (!query.value && !member.value && hits.length > 0);
+    const preprints = state.kind === "reviewed" && byYear.filter((c) => c.dataset.kind === "preprint").length === extra;
+    more.textContent = preprints
+      ? `Include ${extra} matching preprint${extra === 1 ? "" : "s"}`
+      : `Show all publication types (${byYear.length})`;
+    reset.hidden = !query.value && !member.value && !dirs.length && state.kind === "all" && state.year === "all";
     const per = perPage();
     const pages = Math.max(1, Math.ceil(hits.length / per));
     if (page > pages) page = pages;
@@ -347,7 +390,14 @@ const kinds = [
     }
 
     noneEl.hidden = hits.length > 0;
-    countEl.textContent = hits.length
+    noneEl.textContent = more.hidden
+      ? "No papers match. Try a shorter search or clear the filters."
+      : state.kind === "reviewed"
+        ? "No peer-reviewed papers match these filters."
+        : "No papers of this type match these filters.";
+    countEl.textContent = `${hits.length} PAPER${hits.length === 1 ? "" : "S"}`;
+    document.getElementById("pager")!.hidden = pages <= 1;
+    range.textContent = hits.length
       ? `${start + 1}–${Math.min(start + per, hits.length)} OF ${hits.length}`
       : "";
 
@@ -358,10 +408,13 @@ const kinds = [
         b.className = "pb" + (opts.on ? " on" : "");
         b.textContent = label;
         b.disabled = !!opts.off;
+        if (opts.on) b.setAttribute("aria-current", "page");
+        b.setAttribute("aria-label", label === "‹" ? "Previous page" : label === "›" ? "Next page" : `Page ${label}`);
         b.addEventListener("click", () => {
           page = to;
           render();
-          shelf.scrollIntoView({ block: "start", behavior: "smooth" });
+          shelf.focus({ preventScroll: true });
+          shelf.scrollIntoView({ block: "start" });
         });
         pbtns.appendChild(b);
       };
@@ -370,54 +423,38 @@ const kinds = [
       mk("›", page + 1, { off: page === pages });
     }
     const u = new URL(location.href);
-    u.search = "";
-    for (const [k, v] of Object.entries(state)) {
-      if (!v) continue;
-      if (k === "kind" ? v !== "reviewed" : v !== "all") u.searchParams.set(k, v);
-    }
-    if (dirs.size) u.searchParams.set("dir", [...dirs].join(","));
+    for (const key of ["kind", "year", "member", "dir", "q", "p"]) u.searchParams.delete(key);
+    for (const [k, v] of Object.entries(state)) if (v !== "all") u.searchParams.set(k, v);
+    if (member.value) u.searchParams.set("member", member.value);
+    if (dirs.length) u.searchParams.set("dir", dirs.join(","));
+    if (query.value.trim()) u.searchParams.set("q", query.value.trim());
     if (page > 1) u.searchParams.set("p", String(page));
-    history.replaceState(null, "", u);
+    if (u.href !== location.href) history.replaceState(null, "", u);
   }
 
-  dirBoxes.forEach((b) =>
-    b.addEventListener("change", () => {
-      if (b.checked) dirs.add(b.dataset.dir!);
-      else dirs.delete(b.dataset.dir!);
-      page = 1;
-      render();
-    })
-  );
-
-  // ── filters ──────────────────────────────────────────────────────────────
-  document.querySelectorAll<HTMLButtonElement>('.chip[data-f="kind"]').forEach((b) =>
-    b.addEventListener("click", () => {
-      document.querySelectorAll(".chip[data-f=kind]").forEach((o) => o.classList.remove("on"));
-      b.classList.add("on");
-      state.kind = b.dataset.v!;
-      page = 1;
-      render();
-    })
-  );
-  ixButtons.forEach((b) =>
-    b.addEventListener("click", () => {
-      state.year = b.dataset.v!;
-      page = 1;
-      syncIndex();
-      render();
-    })
-  );
-  const sp = new URLSearchParams(location.search);
-  for (const k of ["kind", "year"]) if (sp.get(k)) state[k] = sp.get(k)!;
-  for (const d of (sp.get("dir") ?? "").split(",").filter(Boolean)) {
-    const box = dirBoxes.find((b) => b.dataset.dir === d);
-    if (box) { box.checked = true; dirs.add(d); }
+  function refresh() {
+    page = 1;
+    render();
   }
-  if (sp.get("p")) page = Number(sp.get("p")) || 1;
-  document.querySelectorAll<HTMLButtonElement>('.chip[data-f="kind"]').forEach((b) =>
-    b.classList.toggle("on", b.dataset.v === state.kind)
-  );
-  syncIndex();
+  query.addEventListener("input", refresh);
+  member.addEventListener("change", refresh);
+  dirBoxes.forEach((b) => b.addEventListener("change", refresh));
+  filters.forEach((b) => b.addEventListener("click", () => {
+    state[b.dataset.f!] = b.dataset.v!;
+    refresh();
+  }));
+  more.addEventListener("click", () => {
+    state.kind = "all";
+    refresh();
+    shelf.focus({ preventScroll: true });
+  });
+  reset.addEventListener("click", () => {
+    query.value = member.value = "";
+    state.kind = state.year = "all";
+    for (const box of dirBoxes) box.checked = false;
+    refresh();
+    query.focus();
+  });
 
   let t: number;
   addEventListener("resize", () => {

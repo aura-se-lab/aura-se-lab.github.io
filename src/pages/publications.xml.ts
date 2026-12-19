@@ -1,17 +1,17 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { publications, displayName } from "@/lib/pubs";
+import { publications, displayName, firstPublished } from "@/lib/pubs";
 import { lab } from "@/lib/lab";
 
 /** Atom/RSS feed of publications — newest first. Peers can subscribe instead of polling Scholar. */
 export async function GET(context: APIContext) {
-  const items = [...publications].sort((a, b) => (b.date ?? String(b.year)).localeCompare(a.date ?? String(a.year))).slice(0, 100);
+  const items = [...publications].sort((a, b) => firstPublished(b).localeCompare(firstPublished(a))).slice(0, 100);
   return rss({
     title: `${lab.name} — Publications`,
     description: `New papers, preprints and columns from the AURA Lab at ${lab.institution.name}.`,
     site: context.site!,
     items: items.map((p) => {
-      const d = p.date && p.date.length === 10 ? new Date(p.date) : new Date(Date.UTC(p.year, (p.month ?? 1) - 1, 1));
+      const d = new Date(firstPublished(p));
       return {
         title: p.title,
         pubDate: d,
